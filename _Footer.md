@@ -1,0 +1,1 @@
+Go to [download page](https://github.com/Dadangdut33/Speech-Translate/releases)
