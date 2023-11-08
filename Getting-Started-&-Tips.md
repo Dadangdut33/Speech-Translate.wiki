@@ -1,4 +1,8 @@
+Before using the application, please take a look at the article below:
+
 # Requirements
+
+Make sure that your machine meets the following requirement:
 
 - Compatible OS: 
 
@@ -8,7 +12,7 @@
 |    MacOS    |        ❌       |     ✔️     |
 |    Linux    |        ❌       |     ✔️     |
 
-\* Python 3.8 or later (3.11 is recommended) for installation as module.
+\* Python 3.8 or later (3.11 is recommended) for **installation as module.**
 
 - Speaker input only work on windows 8 and above.
 - Internet connection (for translation with API)
@@ -93,13 +97,14 @@ You can then run the program by typing `speech-translate` in your terminal/conso
 
 # Tips
 
-These tips below are taken directly from [stable-ts](https://github.com/jianfch/stable-ts) repository and you can set it in the raw parameter setting:
-
+- use `tiny`, `base`, or `small` model for record session to avoid crashing on low spec hardware
+- enable usage of `faster whisper` model for faster result (enabled by default)
+- you can use the application fully offline if you only use `whisper` or if you have set up `libre translate` locally in your machine and set it in translate setting
 - do not disable word timestamps with `word_timestamps=False` for reliable segment timestamps
 - use `--vad True` for more accurate non-speech detection
 - use `--demucs True` to isolate vocals with [Demucs](https://github.com/facebookresearch/demucs); it is also effective at isolating vocals even if there is no music
 - use `--demucs True` and `--vad True` for music
-- `--dq True` for usage without faster whisper to enable dynamic quantization for inference on CPU
+- set `--dq True` for usage without faster whisper to enable dynamic quantization for inference on CPU
 - enable `visualize_suppression` to visualize the differences between non-VAD and VAD options
 - if the non-speech/silence seems to be detected but the starting timestamps do not reflect that, then try to set `--min_word_dur 0`
 - Refining result is a great alternative to silence suppression (e.g. if VAD isn't effective)
