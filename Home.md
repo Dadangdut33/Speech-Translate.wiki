@@ -7,11 +7,13 @@
 # Navigation
 
 - FAQ
-- Requirements
-- Installation 
-- Tips on Usage
-- Options - Customizing the options in the app
+- [Setting Up & Usage Tips](https://github.com/Dadangdut33/Speech-Translate/wiki/Setting-Up-&-Tips)
+- User Options - Customizing the options in the app
 - Development - Developing and compiling
+
+# FAQ
+
+...
 
 # Preview
 
