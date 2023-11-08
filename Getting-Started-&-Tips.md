@@ -98,6 +98,7 @@ You can then run the program by typing `speech-translate` in your terminal/conso
 # Tips
 
 - use `tiny`, `base`, or `small` model for record session to avoid crashing on low spec hardware
+- enable usage of `faster whisper` model if you want to use larger model on record session (enabled by default)
 - enable usage of `faster whisper` model for faster result (enabled by default)
 - you can use the application fully offline if you only use `whisper` or if you have set up `libre translate` locally in your machine and set it in translate setting
 - do not disable word timestamps with `word_timestamps=False` for reliable segment timestamps
