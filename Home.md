@@ -9,22 +9,39 @@
 - FAQ
 - Requirements
 - Installation 
+- Tips on Usage
 - Options - Customizing the options in the app
 - Development - Developing and compiling
 
 # Preview
-<details closed>
-<summary>App Preview</summary>
-    <p align="center">
-      <img src="https://raw.githubusercontent.com/Dadangdut33/Speech-Translate/master/speech_translate/assets/1.png" width="700" alt="Speech Translate Looks">
-      <img src="https://raw.githubusercontent.com/Dadangdut33/Speech-Translate/master/speech_translate/assets/2.png" width="700" alt="Setting transcription">
-      <img src="https://raw.githubusercontent.com/Dadangdut33/Speech-Translate/master/speech_translate/assets/3.png" width="700" alt="Setting textbox">
-      <img src="https://raw.githubusercontent.com/Dadangdut33/Speech-Translate/master/speech_translate/assets/4.png" width="700" alt="About window">
-      <img src="https://raw.githubusercontent.com/Dadangdut33/Speech-Translate/master/speech_translate/assets/5.png" alt="Detached window preview">
-      Detached window preview
-      <img src="https://raw.githubusercontent.com/Dadangdut33/Speech-Translate/master/speech_translate/assets/6.png" alt="Transcribe mode on subtitle window (English)">
-      Transcribe mode on subtitle window (English)
-      <img src="https://raw.githubusercontent.com/Dadangdut33/Speech-Translate/master/speech_translate/assets/7.png" alt="Translate mode on subtitle window (English to Indonesia)">
-      Translate mode on subtitle window (English to Indonesia)
-    </p>
+
+<p align="center">
+  <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/1.png?raw=true" width="700" alt="Speech Translate Preview">
+</p>
+
+<details close>
+  <summary>Preview - Usage</summary>
+  <p align="center">
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/7.png?raw=true " width="700" alt="Record">
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/8.png?raw=true" width="700" alt="File import">
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/9.png?raw=true" width="700" alt="File import in progress">
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/10.png?raw=true" width="700" alt="Align result">
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/11.png?raw=true" width="700" alt="Refine result">
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/12.png?raw=true" width="700" alt="Translate Result">
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/13.png?raw=true" width="700" alt="Transcribe mode on subtitle window (English)"><br />
+    Transcribe mode on detached window (English)    
+    <img src="preview/14.png?raw=true" width="700" alt="Translate mode on subtitle window (English to Indonesia)"><br />
+    Translate mode on detached window (English to Indonesia)
+  </p>
+</details>
+
+<details close>
+  <summary>Preview - Setting</summary>
+  <p align="center">
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/2.png?raw=true" width="700" alt="Setting - General">
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/3.png?raw=true" width="700" alt="Setting - Record">
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/4.png?raw=true" width="700" alt="Setting - Transcribe">
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/5.png?raw=true" width="700" alt="Setting - Translate">
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/6.png?raw=true" width="700" alt="Setting - Textbox">
+  </p>
 </details>
