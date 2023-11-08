@@ -1,0 +1,105 @@
+# Requirements
+
+- Compatible OS: 
+
+|    OS       | Prebuilt binary | As a module |
+|:-----------:|:---------------:|:-----------:|
+|    Windows  |        ✔️       |     ✔️     |
+|    MacOS    |        ❌       |     ✔️     |
+|    Linux    |        ❌       |     ✔️     |
+
+\* Python 3.8 or later (3.11 is recommended) for installation as module.
+
+- Speaker input only work on windows 8 and above.
+- Internet connection (for translation with API)
+- [FFmpeg](https://ffmpeg.org/) is required to be installed and added to the PATH environment variable. You can do it when prompted in the app, or you can download it [here](https://ffmpeg.org/download.html) and add it to your path manually. Alternatively, you can also download and add it to path automatically by using the following commands:
+
+```bash
+# on Windows using powershell (Also included in the release page, and can be run by right clicking and selecting "Run with PowerShell")
+# Must be run in an elevated PowerShell prompt (Run as administrator)
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser # Optional: Needed to run a remote script the first time
+& ([scriptblock]::Create(
+     (New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/Dadangdut33/Speech-Translate/master/install_ffmpeg.ps1')
+  )) -webdl
+
+# on Windows using Winget (Default package manager for Windows 10 and above)
+winget install --id=Gyan.FFmpeg  -e
+
+# on Windows using Chocolatey (https://chocolatey.org/)
+choco install ffmpeg
+
+# on Windows using Scoop (https://scoop.sh/)
+scoop install ffmpeg
+
+# on Ubuntu or Debian
+sudo apt update && sudo apt install ffmpeg
+
+# on Arch Linux
+sudo pacman -S ffmpeg
+
+# on MacOS using Homebrew (https://brew.sh/)
+brew install ffmpeg
+```
+
+- Recommended to have capable GPU with CUDA compatibility to run each model. Each model has different requirements, for more information you can check it directly at the [whisper repository](https://github.com/openai/whisper).
+
+|  Size  | Parameters | English-only model | Multilingual model | Required VRAM | Relative speed |
+|:------:|:----------:|:------------------:|:------------------:|:-------------:|:--------------:|
+|  tiny  |    39 M    |     `tiny.en`      |       `tiny`       |     ~1 GB     |      ~32x      |
+|  base  |    74 M    |     `base.en`      |       `base`       |     ~1 GB     |      ~16x      |
+| small  |   244 M    |     `small.en`     |      `small`       |     ~2 GB     |      ~6x       |
+| medium |   769 M    |    `medium.en`     |      `medium`      |     ~5 GB     |      ~2x       |
+| large  |   1550 M   |        N/A         |      `large`       |    ~10 GB     |       1x       |
+
+\* This information is also available in the app (hover over the model selection in the app and there will be a tooltip about the model info). Also note that when using faster-whisper, the speed will be significantly faster and the model size will be reduced depending on the usage, for more information about this please visit [faster-whisper repository](https://github.com/guillaumekln/faster-whisper)
+
+# Installation
+
+In general, you can install `speech translate` in 2 ways:
+
+## From Prebuilt Binary
+
+1. Download the [latest release](https://github.com/Dadangdut33/Speech-Translate/releases/latest) (There are 2 versions, CPU and GPU)
+2. Install/extract the downloaded file
+3. Run the program
+4. Set the settings to your liking
+5. Enjoy!
+
+## As A Module
+
+> [!NOTE]  
+> Use python 3.11 for best compatibility and performance
+
+> [!WARNING]  
+> You might need to have [Build tools for Visual Studio](https://visualstudio.microsoft.com/visual-cpp-build-tools/) (or the equivalent of it on your OS) installed
+
+To install as module, we can use pip, with the following command.
+
+- Install with **GPU (Cuda compatible)** support:
+  
+  `pip install -U git+https://github.com/Dadangdut33/Speech-Translate.git --extra-index-url https://download.pytorch.org/whl/cu118`
+
+- **CPU** only:
+  
+  `pip install -U git+https://github.com/Dadangdut33/Speech-Translate.git`
+
+You can then run the program by typing `speech-translate` in your terminal/console. Alternatively, when installing as a module, you can also clone the repo and install it locally by running `pip install -e .` in the project directory. (Don't forget to add `--extra-index-url` if you want to install with GPU support)
+
+**Notes For Installation as Module:**
+
+- If you are **updating from an older version**, you need to add `--upgrade --force-reinstall` at the end of the command, if the update does not need new dependencies you can add `--no-deps` at the end of the command to speed up the installation process.
+- If you want to **install** from a **specific branch or commit**, you can do it by adding `@branch_name` or `@commit_hash` at the end of the url. Example: `pip install -U git+https://github.com/Dadangdut33/Speech-Translate.git@dev --extra-index-url https://download.pytorch.org/whl/cu118`
+- The **--extra-index-url here might not always be up to date**, so you can check the latest version of pytorch [here](https://pytorch.org/get-started/locally/). You can also check the available version of pytorch [here](https://download.pytorch.org/whl/torch_stable.html). If the newest version is not compatible then please keep using the current url shown here.
+
+# Tips
+
+These tips below are taken directly from [stable-ts](https://github.com/jianfch/stable-ts) repository and you can set it in the raw parameter setting:
+
+- do not disable word timestamps with `word_timestamps=False` for reliable segment timestamps
+- use `--vad True` for more accurate non-speech detection
+- use `--demucs True` to isolate vocals with [Demucs](https://github.com/facebookresearch/demucs); it is also effective at isolating vocals even if there is no music
+- use `--demucs True` and `--vad True` for music
+- `--dq True` for usage without faster whisper to enable dynamic quantization for inference on CPU
+- enable `visualize_suppression` to visualize the differences between non-VAD and VAD options
+- if the non-speech/silence seems to be detected but the starting timestamps do not reflect that, then try to set `--min_word_dur 0`
+- Refining result is a great alternative to silence suppression (e.g. if VAD isn't effective)
