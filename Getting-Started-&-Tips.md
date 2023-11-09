@@ -1,6 +1,6 @@
 Before using the application, please take a look at the article below:
 
-# Requirements
+# 📜 Requirements
 
 Make sure that your machine meets the following requirement:
 
@@ -57,9 +57,9 @@ brew install ffmpeg
 
 \* This information is also available in the app (hover over the model selection in the app and there will be a tooltip about the model info). Also note that when using faster-whisper, the speed will be significantly faster and the model size will be reduced depending on the usage, for more information about this please visit [faster-whisper repository](https://github.com/guillaumekln/faster-whisper)
 
-# Installation
+# 🔧 Installation
 
-In general, you can install `speech translate` in 2 ways:
+In general, you can install `speech translate` with these methods:
 
 ## From Prebuilt Binary
 
@@ -95,7 +95,11 @@ You can then run the program by typing `speech-translate` in your terminal/conso
 - If you want to **install** from a **specific branch or commit**, you can do it by adding `@branch_name` or `@commit_hash` at the end of the url. Example: `pip install -U git+https://github.com/Dadangdut33/Speech-Translate.git@dev --extra-index-url https://download.pytorch.org/whl/cu118`
 - The **--extra-index-url here might not always be up to date**, so you can check the latest version of pytorch [here](https://pytorch.org/get-started/locally/). You can also check the available version of pytorch [here](https://download.pytorch.org/whl/torch_stable.html). If the newest version is not compatible then please keep using the current url shown here.
 
-# Tips
+## Git cloning
+
+If you prefer cloning the app directly from git, you can follow the guide in [development](https://github.com/Dadangdut33/Speech-Translate/wiki/Development) instead. Doing it this way might also provide a more stable environment.
+
+# 📌 Tips
 
 - use `tiny`, `base`, or `small` model for record session to avoid crashing on low spec hardware
 - enable usage of `faster whisper` model if you want to use larger model on record session (enabled by default)
