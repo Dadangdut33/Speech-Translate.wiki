@@ -4,13 +4,13 @@
 
 <p align="center">Welcome to the Speech-Translate wiki / user documentations!</h1>
 
-# Navigation
+# 🧭 Navigation
 
 - [Getting Started & Usage Tips](https://github.com/Dadangdut33/Speech-Translate/wiki/Getting-Started-&-Tips)
 - User Options - Customizing the options in the app
 - [Development](https://github.com/Dadangdut33/Speech-Translate/wiki/development) - Developing and compiling
 
-# Preview
+# 👀 Preview
 
 <p align="center">
   <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/1.png?raw=true" width="700" alt="Speech Translate Preview">
