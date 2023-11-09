@@ -14,7 +14,7 @@ For development, you might need to have [Build tools for Visual Studio](https://
 4. Install all the necessary dependencies by running `pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu118` if you are using GPU or `pip install -r requirements.txt` if you are using CPU.
 5. You should be ready now 👍
 
-The `--extra-index-url`` is needed to install CUDA version of pytorch and for this one we are using CUDA 11.8. If your device is not compatilbe or you need to use other version of CUDA you can check the previous pytorch version in this [link](https://pytorch.org/get-started/previous-versions/) or [this](https://download.pytorch.org/whl/torch_stable.html).
+The `--extra-index-url` is needed to install CUDA version of pytorch and for this one we are using CUDA 11.8. If your device is not compatilbe or you need to use other version of CUDA you can check the previous pytorch version in this [link](https://pytorch.org/get-started/previous-versions/) or [this](https://download.pytorch.org/whl/torch_stable.html).
 
 
 ## 🏃‍♂️ Running the app
