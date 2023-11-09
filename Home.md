@@ -27,7 +27,7 @@
     <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/12.png?raw=true" width="700" alt="Translate Result">
     <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/13.png?raw=true" width="700" alt="Transcribe mode on subtitle window (English)"><br />
     Transcribe mode on detached window (English)    
-    <img src="preview/14.png?raw=true" width="700" alt="Translate mode on subtitle window (English to Indonesia)"><br />
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/14.png?raw=true" width="700" alt="Translate mode on subtitle window (English to Indonesia)"><br />
     Translate mode on detached window (English to Indonesia)
   </p>
 </details>
