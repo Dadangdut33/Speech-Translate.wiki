@@ -29,6 +29,10 @@ The pre compiled version in this project is built using cx_freeze, we have provi
 
 To compile it into an exe run `python build.py build_exe` in the **root directory**. This will produce a folder containing the compiled project alongside an executable in the `build` directory. After that, use innosetup script to create an installer. You can use the provided [installer.iss](./installer.iss) to create the installer. 
 
+## Linter / Formatter
+
+I use vscode with the default pylance, ruff, and yapf to provide linter and formatter for this project. There is a config for it in the [.vscode](https://github.com/Dadangdut33/Speech-Translate/blob/master/.vscode) folder
+
 ## 📂 Architecture
 
 The architecture of the code is fairly simple with the code located inside the `speech_translate` folder. The files and folder inside can be explained like this:
