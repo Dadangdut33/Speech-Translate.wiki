@@ -8,7 +8,7 @@
 
 - [Getting Started & Usage Tips](https://github.com/Dadangdut33/Speech-Translate/wiki/Getting-Started-&-Tips)
 - User Options - Customizing the options in the app
-- Development - Developing and compiling
+- [Development](https://github.com/Dadangdut33/Speech-Translate/wiki/development) - Developing and compiling
 
 # Preview
 
