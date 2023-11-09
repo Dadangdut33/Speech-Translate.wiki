@@ -1,5 +1,5 @@
 <p align="center">
-<img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/speech_translate/assets/splash.png?raw=true" width=700 />
+<img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/speech_translate/assets/splash.png?raw=true" width=800 />
 </p>
 
 This app is developed using python version `3.11.6` but it should work with python `3.8+`
