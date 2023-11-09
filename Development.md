@@ -1,6 +1,10 @@
+<p align="center">
+<img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/speech_translate/assets/splash.png?raw=true" width=700 />
+</p>
+
 This app is developed using python version `3.11.6` but it should work with python `3.8+`
 
-## Starting Development
+## 👀 Starting Development
 
 For development, you might need to have [Build tools for Visual Studio](https://visualstudio.microsoft.com/visual-cpp-build-tools/) installed
 
@@ -8,13 +12,14 @@ For development, you might need to have [Build tools for Visual Studio](https://
 2. After that, it is recommended to make a virtual environment by doing `python -m venv .venv`
 3. Activate your virtual environment
 4. Install all the necessary dependencies by running `pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu118` if you are using GPU or `pip install -r requirements.txt` if you are using CPU.
+5. You should be ready now 👍
 
 
-## Running the app
+## 🏃‍♂️ Running the app
 
 You can run the app by running the [`Run.py`](./Run.py) located in **root directory** with the command `python Run.py`. Alternatively you can also run it using `python -m speech_translate` in the **root directory**.
 
-## Building
+## 🛠️ Building
 
 **Before compiling the project**, make sure you have installed all the dependencies and setup your pytorch correctly. Your pytorch version will control wether the app will use GPU or CPU (that's why it's recommended to make virtual environment for the project). 
 
@@ -22,7 +27,7 @@ The pre compiled version in this project is built using cx_freeze, we have provi
 
 To compile it into an exe run `python build.py build_exe` in the **root directory**. This will produce a folder containing the compiled project alongside an executable in the `build` directory. After that, use innosetup script to create an installer. You can use the provided [installer.iss](./installer.iss) to create the installer. 
 
-## Architecture
+## 📂 Architecture
 
 The architecture of the code is fairly simple with the code located inside the `speech_translate` folder. The files and folder inside can be explained like this:
 
@@ -39,7 +44,7 @@ The architecture of the code is fairly simple with the code located inside the `
 
 The main function to start the app itself is located in ui/window/main.py
 
-## GUI & Theming
+## 🖼️ GUI & Theming
 
 The GUI of the app is made using tkinter, a very simple gui library. For the theme, we took advantage of [sunvalley ttk theme](https://github.com/rdbende/Sun-Valley-ttk-theme/) made by [rdbende](https://github.com/rdbende). You can probably use other works made by rdbende if you want to add other themes.
 
