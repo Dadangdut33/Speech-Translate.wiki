@@ -17,7 +17,7 @@ For development, you might need to have [Build tools for Visual Studio](https://
 
 ## 🏃‍♂️ Running the app
 
-You can run the app by running the [`Run.py`](./Run.py) located in **root directory** with the command `python Run.py`. Alternatively you can also run it using `python -m speech_translate` in the **root directory**.
+You can run the app by running the [`Run.py`](https://github.com/Dadangdut33/Speech-Translate/blob/master/Run.py) located in **root directory** with the command `python Run.py`. Alternatively you can also run it using `python -m speech_translate` in the **root directory**.
 
 ## 🛠️ Building
 
