@@ -1,0 +1,54 @@
+This app is developed using python version `3.11.6` but it should work with python `3.8+`
+
+## Starting Development
+
+For development, you might need to have [Build tools for Visual Studio](https://visualstudio.microsoft.com/visual-cpp-build-tools/) installed
+
+1. First make sure that you have clone the repository by doing git `clone https://github.com/Dadangdut33/Speech-Translate.git`
+2. After that, it is recommended to make a virtual environment by doing `python -m venv .venv`
+3. Activate your virtual environment
+4. Install all the necessary dependencies by running `pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu118` if you are using GPU or `pip install -r requirements.txt` if you are using CPU.
+
+
+## Running the app
+
+You can run the app by running the [`Run.py`](./Run.py) located in **root directory** with the command `python Run.py`. Alternatively you can also run it using `python -m speech_translate` in the **root directory**.
+
+## Building
+
+**Before compiling the project**, make sure you have installed all the dependencies and setup your pytorch correctly. Your pytorch version will control wether the app will use GPU or CPU (that's why it's recommended to make virtual environment for the project). 
+
+The pre compiled version in this project is built using cx_freeze, we have provided the script in [build.py](./build.py). This build script is only configured for windows build at the moment, but feel free to contribute if you know how to build properly for other OS.
+
+To compile it into an exe run `python build.py build_exe` in the **root directory**. This will produce a folder containing the compiled project alongside an executable in the `build` directory. After that, use innosetup script to create an installer. You can use the provided [installer.iss](./installer.iss) to create the installer. 
+
+## Architecture
+
+The architecture of the code is fairly simple with the code located inside the `speech_translate` folder. The files and folder inside can be explained like this:
+
+```
+| 🗀 assets/         -> folder to store assets of the app
+| 🗀 theme/          -> folder to store theme of the app
+| 🗀 ui/             -> location of code for the UI of the app
+| 🗀 utils/          -> location of code for the utility function of the app
+| _constants.py      -> constants variable
+| _logging.py        -> logger setup
+| _path.py           -> path/location needed for the app
+| globals.py         -> containing bridge class to get around circular import, also have the setting json class instantiated here
+```
+
+The main function to start the app itself is located in ui/window/main.py
+
+## GUI & Theming
+
+The GUI of the app is made using tkinter, a very simple gui library. For the theme, we took advantage of [sunvalley ttk theme](https://github.com/rdbende/Sun-Valley-ttk-theme/) made by [rdbende](https://github.com/rdbende). You can probably use other works made by rdbende if you want to add other themes.
+
+## globals.py ?
+
+To communicate with the other units of the code, we use globals.py, in there we instantiate `BridgeClass` as `gc` and then use it to store reference to other class needed in the app. I know that there are other ways to do it but i think this one works just fine.
+
+## Compatibility
+
+This project should be compatible with Windows (preferrably windows 10 or later) and other platforms. But I haven't tested it extensively on other platforms. If you find any bugs or issues, feel free to create an issue.
+
+
