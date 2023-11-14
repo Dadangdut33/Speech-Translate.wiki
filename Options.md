@@ -2,6 +2,54 @@
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/acb5edf3-bd44-4583-b519-b82c8a9c18a1)
 
+## Window Menubar
+
+### File
+
+You can choose the following action:
+
+- Stay on top
+- Hide
+- Exit
+
+### View
+
+You can choose the following action:
+
+- Settings    (Shortcut: `F2`)
+
+Open the settings menu
+
+- Log         (Shortcut: `Ctrl + F1`)
+
+Open log window
+
+### Show
+
+You can choose the following action:
+
+- Transcribed speech subtitle window (Shortcut: `F3`)
+
+Shows the result of the transcription in recording session but in a detached window just like a subtitle box.
+
+- Translated speech subtitle window (Shortcut: `F4`)
+
+Shows the result of the translation in recording session but in a detached window just like a subtitle box.
+
+Preview:
+
+![](https://github.com/Dadangdut33/Speech-Translate/raw/master/preview/13.png)
+
+**Windows** user can further customize it to remove the background by `right clicking the window` and choosing the `clickthrough/transparent` option.
+
+### Help
+
+You can choose the following action:
+
+- About (Shortcut: `F1`)
+- Open Documentation / Wiki
+- Visit Repository
+
 ## Transcribe
 
 Select the model for transcription, you can choose between the following:
@@ -22,6 +70,69 @@ Select the method for translation.
 - Google Translate (133 target language with 94 of it have compatibility with whisper as source language)
 - LibreTranslate v1.5.1 (45 target language with 43 of it have compatibility with whisper as source language)
 - MyMemoryTranslator (127 target language with 93 of it have compatibility with whisper as source language) 
+
+## From
+
+Set language to translate from. The selection of the language in this option will be different depending on the selected method in the `Translate` option.
+
+## To
+
+Set language to translate to. The selection of the language in this option will be different depending on the selected method in the `Translate` option.
+
+## Swap
+
+Swap the language in `From` and `To` option. Will also swap the textbox result.
+
+## Clear
+
+Clear the textbox result.
+
+## HostAPI
+
+Set the device Host API for recording.
+
+## Microphone
+
+Set the mic device for recording. This option will be different depending on the selected Host API in the `HostAPI` option.
+
+## Speaker
+
+Set the speaker device for recording. This option will be different depending on the selected Host API in the `HostAPI` option. (Only on windows 8 and above)
+
+## Task
+
+Set the task to do for recording. The task available are:
+
+- Transcribe
+- Translate
+
+## Input
+
+Set the input for recording. The input available are:
+
+- Microphone
+- Speaker
+
+## Copy
+
+Copy the textbox result.
+
+## Tool
+
+Open the tool dropdown menu. The tool available are:
+
+- Export recorded results
+- Align results 
+- Refine results 
+- Translate results 
+
+## Record
+
+Start recording. The button will change to `Stop` when recording.
+
+## Import File
+
+Import file to transcribe, will open its own modal window.
 
 # 📌 General Options
 
@@ -177,15 +288,19 @@ If set to auto, the user will need to select the VAD sensitivity to filter out t
 
 Set the separator for the text result. (Default `\n`)
 
-# 📌 Whisper Options
+# 📌 Whisper
 
-## Use Faster Whisper
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/a8f1c8f2-5b2d-49d0-8c0a-0c3b7cf7ebbd)
+
+## Whisper Options
+
+### Use Faster Whisper
 
 Wether to use faster whisper or not. (Default `checked`)
 
-### Decoding
+#### Decoding
 
-#### Decoding Preset
+##### Decoding Preset
 
 Set the decoding preset. (Default `Beam Search`). You can choose between the following:
 
@@ -193,46 +308,46 @@ Set the decoding preset. (Default `Beam Search`). You can choose between the fol
 - Beam Search, beam search will set the temperature parameter with fallback of 0.2, so the temperature is 0.0 0.2 0.4 0.6 0.8 1.0, both best of and beam size are set to 5
 - Custom, set your own decoding option
 
-#### Temperature
+##### Temperature
 
 Temperature to use for sampling
 
-#### Best of
+##### Best of
 
 Number of candidates when sampling with non-zero temperature
 
-#### Beam Size
+##### Beam Size
 
 Number of beams in beam search, only applicable when temperature is zero
 
 
-### Threshold
+#### Threshold
 
-#### Compression Ratio Threshold
+##### Compression Ratio Threshold
 
 If the gzip compression ratio is higher than this value, treat the decoding as failed
 
-#### Log Probability Threshold
+##### Log Probability Threshold
 
 If the average log probability is lower than this value, treat the decoding as failed
 
-#### No Speech Threshold
+##### No Speech Threshold
 
 If the probability of the <|nospeech|> token is higher than this value AND the decoding has failed due to `logprob_threshold`, consider the segment as silence
 
-## Initial Prompt
+### Initial Prompt
 
 Optional text to provide as a prompt for the first window
 
-## Supress Token
+### Supress Token
 
 Comma-separated list of token ids to suppress during sampling. '-1' will suppress most special characters except common punctuations
 
-## Condition on previous text
+### Condition on previous text
 
 if True, provide the previous output of the model as a prompt for the next window, disabling may make the text inconsistent across windows, 
 
-## Raw Arguments 
+### Raw Arguments 
 
 Command line arguments / parameters to be used. It has the same options as when using `stable-ts` with CLI but with some parameter removed because it is set in the app / GUI. All of the parameter are:
 
@@ -469,3 +584,139 @@ Command line arguments / parameters to be used. It has the same options as when 
 ```
 
 ## Export
+
+### Mode
+
+Set the mode for export. You can choose between the following:
+
+- Segment level
+- Word level
+
+`segment_level=True` + `word_level=True`
+```
+00:00:07.760 --> 00:00:09.900
+But<00:00:07.860> when<00:00:08.040> you<00:00:08.280> arrived<00:00:08.580> at<00:00:08.800> that<00:00:09.000> distant<00:00:09.400> world,
+```
+
+`segment_level=True`  + `word_level=False`
+```
+00:00:07.760 --> 00:00:09.900
+But when you arrived at that distant world,
+```
+
+`segment_level=False` + `word_level=True`
+```
+00:00:07.760 --> 00:00:07.860
+But
+
+00:00:07.860 --> 00:00:08.040
+when
+
+00:00:08.040 --> 00:00:08.280
+you
+
+00:00:08.280 --> 00:00:08.580
+arrived
+
+...
+```
+
+### Export to
+
+Can choose between the following:
+
+- Text
+- Json
+- SRT
+- ASS
+- VTT
+- TSV
+- CSV
+
+It is recommended to have the json output always enabled just in case you want to further modify the results with the `tool` menu in the main menu.
+
+### Export folder
+
+Set the export folder location
+
+### Auto open
+
+Wether to auto open the export folder for file import
+
+### Slice file start
+
+Amount to slice the filename from the start
+
+### Slice file end
+
+Amount to slice the filename from the end
+
+### Export format
+
+Set the filename export format. The following are the options for it:
+
+```
+Default value: %Y-%m-%d %H_%M {file}_{task}
+
+Available parameters: 
+{file}
+Will be replaced with the file name
+
+{task}
+Will be replaced with the task name. (transcribe or translate)
+
+{task-short}
+Will be replaced with the task name but shorten. (tc or tl)
+
+{lang-source}
+Will be replaced with the source language
+
+{lang-target}
+Will be replaced with the target language
+
+{model}
+Will be replaced with the model name
+
+{engine}
+Will be replaced with the translation engine name
+```
+
+# 📌 Translate
+
+## Options
+
+### Proxies List
+
+#### HTTPS
+
+Set the proxies list for HTTPS. Each proxies is separated by new line tab or space.
+
+#### HTTP
+
+Set the proxies list for HTTP. Each proxies is separated by new line tab or space.
+
+## Libre Translate Setting
+
+### API Key
+
+Set the API key for libre translate.
+
+### Host
+
+Set the host for libre translate. If you are hosting it locally you can set it to `localhost`. If you are using the official instance for example `https://libretranslate.com` you need to input only the host name so it will be `libretranslate.com`.
+
+### Port
+
+Set the port for libre translate.
+
+### Use HTTPS
+
+Wether to use HTTPS or not.
+
+### Supress empty API key warning
+
+Wether to supress the warning if the API key is empty.
+
+# 📌 Textbox
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/32d712da-67b2-4a96-ab52-9b8be590d0bf)
