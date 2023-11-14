@@ -38,14 +38,16 @@ I use vscode with the default pylance, ruff, and yapf to provide linter and form
 The architecture of the code is fairly simple with the code located inside the `speech_translate` folder. The files and folder inside can be explained like this:
 
 ```
-| 🗀 assets/         -> folder to store assets of the app
-| 🗀 theme/          -> folder to store theme of the app
-| 🗀 ui/             -> location of code for the UI of the app
-| 🗀 utils/          -> location of code for the utility function of the app
-| _constants.py      -> constants variable
-| _logging.py        -> logger setup
-| _path.py           -> path/location needed for the app
-| globals.py         -> containing bridge class to get around circular import, also have the setting json class instantiated here
+Run.py
+│
+├── 🗀 assets/         -> folder to store assets of the app
+├── 🗀 theme/          -> folder to store theme of the app
+├── 🗀 ui/             -> location of code for the UI of the app
+├── 🗀 utils/          -> location of code for the utility function of the app
+│ _constants.py      -> constants variable
+│ logging.py        -> logger setup
+│ _path.py           -> path/location needed for the app
+│ globals.py         -> containing bridge class to get around circular import, also have the setting json class instantiated here
 ```
 
 The main function to start the app itself is located in ui/window/main.py
@@ -54,12 +56,14 @@ The main function to start the app itself is located in ui/window/main.py
 
 The GUI of the app is made using tkinter, a very simple gui library. For the theme, we took advantage of [sunvalley ttk theme](https://github.com/rdbende/Sun-Valley-ttk-theme/) made by [rdbende](https://github.com/rdbende). You can probably use other works made by rdbende if you want to add other themes.
 
-## ❓ globals.py
+## ❓ linker.py
 
-To communicate with the other units of the code, we use globals.py, in there we instantiate `BridgeClass` as `gc` and then use it to store reference to other class needed in the app. I know that there are other ways to do it but i think this one works just fine.
+To communicate with the other units of the code, we use `linker.py`, in there we instantiate `BridgeClass` as `gc` and then use it to store reference to other class needed in the app. I know that there are other ways to do it but i think this one works just fine.
+
+## ❓ The starting script
+
+The main code to start the app is located at `speech_translate/__main__.py`. In here we do some monkey patching and set environment for some of the library used in the app. After that we call the main function in `speech_translate/ui/window/main.py` to start the app.
 
 ## Compatibility
 
 This project should be compatible with Windows (preferrably windows 10 or later) and other platforms. But I haven't tested it extensively on other platforms. If you find any bugs or issues, feel free to create an issue.
-
-
