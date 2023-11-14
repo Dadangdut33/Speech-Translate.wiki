@@ -722,3 +722,48 @@ Wether to supress the warning if the API key is empty.
 # 📌 Textbox
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/32d712da-67b2-4a96-ab52-9b8be590d0bf)
+
+## Each Window Textbox
+
+### Max Length
+
+Set the max character shown in the textbox. 
+
+### Max Per Line
+
+Set the max character shown per line in the textbox. 
+
+### Font 
+
+Set the font for the textbox.
+
+### Colorize text based on confidence value when available
+
+Wether to colorize the text based on confidence value when available. (Default `checked`)
+
+## Other
+
+### Confidence Setting
+
+#### Low Confidence Color
+
+Set the color for low confidence value. (Default `#ff0000`)
+
+#### High Confidence Color
+
+Set the color for high confidence value. (Default `#00ff00`)
+
+#### Colorize per
+
+Set the colorize per. You can choose between the following:
+
+- Segment
+- Word
+
+You can only choose one of the option.
+
+### Parsing
+
+#### Parse arabic character
+
+Wether to parse arabic character to a unicode character for tkinter to show it properly. (Default `checked`)
