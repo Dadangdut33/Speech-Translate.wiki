@@ -683,6 +683,8 @@ Will be replaced with the translation engine name
 
 # 📌 Translate
 
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/c3bb7a10-b342-4a50-bb80-faed15cc1fc0)
+
 ## Options
 
 ### Proxies List
