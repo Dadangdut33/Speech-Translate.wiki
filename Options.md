@@ -1,4 +1,6 @@
-# Main Window
+# 📌 Main Window
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/acb5edf3-bd44-4583-b519-b82c8a9c18a1)
 
 ## Transcribe
 
@@ -14,14 +16,14 @@ Each model have different requirements and produce different result. for more in
 
 ## Translate
 
-select the method for translation, you can choose between the following:
+Select the method for translation.
 
-- Whisper (To english only)
+- Whisper (To english only from 99 language available)
 - Google Translate (133 target language with 94 of it have compatibility with whisper as source language)
 - LibreTranslate v1.5.1 (45 target language with 43 of it have compatibility with whisper as source language)
 - MyMemoryTranslator (127 target language with 93 of it have compatibility with whisper as source language) 
 
-# General Options
+# 📌 General Options
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/2ad2b32a-5972-42ce-ba11-9ff48b77353f)
 
@@ -102,7 +104,7 @@ You can download the model by pressing the download button. Each model have diff
 
 Whisper model have 3 large version (v1, v2, and v3) but for now faster whisper only support v1 and v2. You can read more about it [here](https://github.com/guillaumekln/faster-whisper/issues/544)
 
-# Record Options
+# 📌 Record Options
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/2ac1490e-7d68-464b-8605-23076085418b)
 
@@ -131,7 +133,7 @@ Wether to automatically set the sample rate based on the input device. (Default 
 
 Wether to automatically set the channels based on the input device. (Default `unchecked` for `microphone` and `checked` for `speaker`)
 
-## Recording Options
+## Recording
 
 ### Transcribe Rate (ms)
 
@@ -149,7 +151,7 @@ Use numpy array to feed to the model. This method is faster because of no need t
 
 ##### Temporary wav file
 
-Use temporary wav file to feed to the model. Using this might slow down the process because of the IO operation. Using this might help fix error related to device (which rarely happens), but if you don't have any problem with the device, it's better to use numpy array.
+Use temporary wav file to feed to the model. Using this might slow down the process because of the File IO operation. Using this might help fix error related to device (which rarely happens). When both VAD and Demucs are enabled in record session, this option will be used automatically.
 
 ### Max Buffer
 
@@ -175,6 +177,295 @@ If set to auto, the user will need to select the VAD sensitivity to filter out t
 
 Set the separator for the text result. (Default `\n`)
 
-# Transcribe Options
+# 📌 Whisper Options
 
-...
+## Use Faster Whisper
+
+Wether to use faster whisper or not. (Default `checked`)
+
+### Decoding
+
+#### Decoding Preset
+
+Set the decoding preset. (Default `Beam Search`). You can choose between the following:
+
+- Greedy, greedy will set the temperature parameter to 0.0 with both best of and beam size set to none
+- Beam Search, beam search will set the temperature parameter with fallback of 0.2, so the temperature is 0.0 0.2 0.4 0.6 0.8 1.0, both best of and beam size are set to 5
+- Custom, set your own decoding option
+
+#### Temperature
+
+Temperature to use for sampling
+
+#### Best of
+
+Number of candidates when sampling with non-zero temperature
+
+#### Beam Size
+
+Number of beams in beam search, only applicable when temperature is zero
+
+
+### Threshold
+
+#### Compression Ratio Threshold
+
+If the gzip compression ratio is higher than this value, treat the decoding as failed
+
+#### Log Probability Threshold
+
+If the average log probability is lower than this value, treat the decoding as failed
+
+#### No Speech Threshold
+
+If the probability of the <|nospeech|> token is higher than this value AND the decoding has failed due to `logprob_threshold`, consider the segment as silence
+
+## Initial Prompt
+
+Optional text to provide as a prompt for the first window
+
+## Supress Token
+
+Comma-separated list of token ids to suppress during sampling. '-1' will suppress most special characters except common punctuations
+
+## Condition on previous text
+
+if True, provide the previous output of the model as a prompt for the next window, disabling may make the text inconsistent across windows, 
+
+## Raw Arguments 
+
+Command line arguments / parameters to be used. It has the same options as when using `stable-ts` with CLI but with some parameter removed because it is set in the app / GUI. All of the parameter are:
+
+```
+# [device]
+* description: device to use for PyTorch inference (A Cuda compatible GPU and PyTorch with CUDA support are still required for GPU / CUDA)
+* type: str, default cuda
+* usage: --device cpu
+
+# [cpu_preload]
+* description: load model into CPU memory first then move model to specified device; this reduces GPU memory usage when loading model.
+* type: bool, default True
+* usage: --cpu_preload True
+
+# [dynamic_quantization]
+* description: whether to apply Dynamic Quantization to model to reduce memory usage (~half less) and increase inference speed at cost of slight decrease in accuracy; Only for CPU; NOTE: overhead might make inference slower for models smaller than 'large'
+* type: bool, default False
+* usage: --dynamic_quantization
+
+# [prepend_punctuations]
+* description: Punctuations to prepend to the next word
+* type: str, default "'“¿([{-"
+* usage: --prepend_punctuations "<punctuation>"
+
+# [append_punctuations]
+* description: Punctuations to append to the previous word
+* type: str, default "\"'.。,，!！?？:：”)]}、"
+* usage: --append_punctuations "<punctuation>"
+
+# [gap_padding]
+* description: padding to prepend to each segment for word timing alignment; used to reduce the probability of the model predicting timestamps earlier than the first utterance
+* type: str, default " ..."
+* usage: --gap_padding "padding"
+
+# [word_timestamps]
+* description: extract word-level timestamps using the cross-attention pattern and dynamic time warping, and include the timestamps for each word in each segment; disabling this will prevent segments from splitting/merging properly.
+* type: bool, default True
+* usage: --word_timestamps True
+
+# [regroup]
+* description: whether to regroup all words into segments with more natural boundaries; specify a string for customizing the regrouping algorithm; ignored if [word_timestamps]=False.
+* type: str, default "True"
+* usage: --regroup "regroup_option"
+
+# [ts_num]
+* description: number of extra inferences to perform to find the mean timestamps
+* type: int, default 0
+* usage: --ts_num <number>
+
+# [ts_noise]
+* description: percentage of noise to add to audio_features to perform inferences for [ts_num]
+* type: float, default 0.1
+* usage: --ts_noise 0.1
+
+# [suppress_silence]
+* description: whether to suppress timestamps where audio is silent at segment-level and word-level if [suppress_word_ts]=True
+* type: bool, default True
+* usage: --suppress_silence True
+
+# [suppress_word_ts]
+* description: whether to suppress timestamps where audio is silent at word-level; ignored if [suppress_silence]=False
+* type: bool, default True
+* usage: --suppress_word_ts True
+
+# [suppress_ts_tokens]
+* description: whether to use silence mask to suppress silent timestamp tokens during inference; increases word accuracy in some cases, but tends to reduce 'verbatimness' of the transcript; ignored if [suppress_silence]=False
+* type: bool, default False
+* usage: --suppress_ts_tokens True
+
+# [q_levels]
+* description: quantization levels for generating timestamp suppression mask; acts as a threshold to marking sound as silent; fewer levels will increase the threshold of volume at which to mark a sound as silent
+* type: int, default 20
+* usage: --q_levels <number>
+
+# [k_size]
+* description: Kernel size for average pooling waveform to generate suppression mask; recommend 5 or 3; higher sizes will reduce detection of silence
+* type: int, default 5
+* usage: --k_size 5
+
+# [time_scale]
+* description: factor for scaling audio duration for inference; greater than 1.0 'slows down' the audio; less than 1.0 'speeds up' the audio; 1.0 is no scaling
+* type: float
+* usage: --time_scale <value>
+
+# [vad]
+* description: whether to use Silero VAD to generate timestamp suppression mask; Silero VAD requires PyTorch 1.12.0+; Official repo: https://github.com/snakers4/silero-vad
+* type: bool, default False
+* usage: --vad True
+
+# [vad_threshold]
+* description: threshold for detecting speech with Silero VAD. (Default: 0.35); low threshold reduces false positives for silence detection
+* type: float, default 0.35
+* usage: --vad_threshold 0.35
+
+# [vad_onnx]
+* description: whether to use ONNX for Silero VAD
+* type: bool, default False
+* usage: --vad_onnx True
+
+# [min_word_dur]
+* description: only allow suppressing timestamps that result in word durations greater than this value
+* type: float, default 0.1
+* usage: --min_word_dur 0.1
+
+# [max_chars]
+* description: maximum number of characters allowed in each segment
+* type: int
+* usage: --max_chars <value>
+
+# [max_words]
+* description: maximum number of words allowed in each segment
+* type: int
+* usage: --max_words <value>
+
+# [demucs]
+* description: whether to reprocess the audio track with Demucs to isolate vocals/remove noise; Demucs official repo: https://github.com/facebookresearch/demucs
+* type: bool, default False
+* usage: --demucs True
+
+# [only_voice_freq]
+* description: whether to only use sound between 200 - 5000 Hz, where the majority of human speech is.
+* type: bool
+* usage: --only_voice_freq True
+
+# [strip]
+* description: whether to remove spaces before and after text on each segment for output
+* type: bool, default True
+* usage: --strip True
+
+# [tag]
+* description: a pair of tags used to change the properties of a word at its predicted time; SRT Default: '<font color=\"#00ff00\">', '</font>'; VTT Default: '<u>', '</u>'; ASS Default: '{\\1c&HFF00&}', '{\\r}'
+* type: str
+* usage: --tag "<start_tag> <end_tag>"
+
+# [reverse_text]
+* description: whether to reverse the order of words for each segment of text output
+* type: bool, default False
+* usage: --reverse_text True
+
+# [font]
+* description: word font for ASS output(s)
+* type: str, default 'Arial'
+* usage: --font "<font_name>"
+
+# [font_size]
+* description: word font size for ASS output(s)
+* type: int, default 48
+* usage: --font_size 48
+
+# [karaoke]
+* description: whether to use progressive filling highlights for karaoke effect (only for ASS outputs)
+* type: bool, default False
+* usage: --karaoke True
+
+# [temperature]
+* description: temperature to use for sampling
+* type: float, default 0
+* usage: --temperature <value>
+
+# [best_of]
+* description: number of candidates when sampling with non-zero temperature
+* type: int
+* usage: --best_of <value>
+
+# [beam_size]
+* description: number of beams in beam search, only applicable when temperature is zero
+* type: int
+* usage: --beam_size <value>
+
+# [patience]
+* description: optional patience value to use in beam decoding, as in https://arxiv.org/abs/2204.05424, the default (1.0) is equivalent to conventional beam search
+* type: float
+* usage: --patience <value>
+
+# [length_penalty]
+* description: optional token length penalty coefficient (alpha) as in https://arxiv.org/abs/1609.08144, uses simple length normalization by default
+* type: float
+* usage: --length_penalty <value>
+
+# [fp16]
+* description: whether to perform inference in fp16; True by default
+* type: bool, default True
+* usage: --fp16
+
+# [compression_ratio_threshold]
+* description: if the gzip compression ratio is higher than this value, treat the decoding as failed
+* type: float
+* usage: --compression_ratio_threshold <value>
+
+# [logprob_threshold]
+* description: if the average log probability is lower than this value, treat the decoding as failed
+* type: float
+* usage: --logprob_threshold <value>
+
+# [no_speech_threshold]
+* description: if the probability of the token is higher than this value AND the decoding has failed due to `logprob_threshold`, consider the segment as silence
+* type: float, default 0.6
+* usage: --no_speech_threshold 0.6
+
+# [threads]
+* description: number of threads used by torch for CPU inference; supercedes MKL_NUM_THREADS/OMP_NUM_THREADS
+* type: int
+* usage: --threads <value>
+
+# [mel_first]
+* description: process the entire audio track into a log-Mel spectrogram first instead in chunks
+* type: bool
+* usage: --mel_first
+
+# [demucs_option]
+* description: Extra option(s) to use for Demucs; Replace True/False with 1/0; E.g. --demucs_option "shifts=3" --demucs_option "overlap=0.5"
+* type: str
+* usage: --demucs_option "<option>"
+
+# [refine_option]
+* description: Extra option(s) to use for refining timestamps; Replace True/False with 1/0; E.g. --refine_option "steps=sese" --refine_option "rel_prob_decrease=0.05"
+* type: str
+* usage: --refine_option "<option>"
+
+# [model_option]
+* description: Extra option(s) to use for loading the model; Replace True/False with 1/0; E.g. --model_option "in_memory=1" --model_option "cpu_threads=4"
+* type: str
+* usage: --model_option "<option>"
+
+# [transcribe_option]
+* description: Extra option(s) to use for transcribing/alignment; Replace True/False with 1/0; E.g. --transcribe_option "ignore_compatibility=1"
+* type: str
+* usage: --transcribe_option "<option>"
+
+# [save_option]
+* description: Extra option(s) to use for text outputs; Replace True/False with 1/0; E.g. --save_option "highlight_color=ffffff"
+* type: str
+* usage: --save_option "<option>"
+```
+
+## Export
