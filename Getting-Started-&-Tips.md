@@ -1,5 +1,51 @@
 Before using the application, please take a look at the article below:
 
+# ❓ How To Use The App
+
+**_Here are some guide containing visual instruction and information on how to use the app_**
+
+## 👀 Your mouse/pointer may reveal information / hint
+
+A question mark ❓ will shows up when hovering over the widgets in the app to indicate that there is a tooltip containing hint for that certain widget
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/6dc4b651-f83d-4c19-b717-e5999b755683)
+
+## 👀 Overview of the Main Window
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/7837f085-308d-4609-8553-82b4bc07079d)
+
+### Live Transcription / Translation For Record Session
+
+**_❓ If you want to transcribe/translate speech live you can open a record session by click the record button_**
+
+**👆 When you click the record button this window will pop up**
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/656b8287-0767-4383-b54d-a2b3a7df432c)
+
+**❓ You also show the results of the live recording session in a _subtitle window_ by 👆 clicking on the menubar -> show**
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/ccc95c3d-3bee-40b7-b428-1920f4044c7b)
+
+**❓ This window can also be made transparent _(on windows only)_ by right clicking and select transparent**
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/669adafb-a4d9-494a-bbef-76ea230bead0)
+
+**👀 The result will be somewhat like this**
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/d0086211-1874-4ed0-9363-2ef37a6ff9a3)
+
+**👆 Clicking import will open this menu to import files**
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/487833c0-cbcc-4603-b35b-d7b3c7c67724)
+
+**👆 Cliking on tools on the other hand will open up selection of _tools_ to choose from**
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/0da16132-51d9-4832-9be7-ab36f9914053)
+
+click at align results ....
+
+
+
 # 📜 Requirements
 
 Make sure that your machine meets the following requirement:
