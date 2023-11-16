@@ -1,3 +1,5 @@
+The documentation below if more detailed and textual for customizing the app, if you like visual easy how to guide you can take a look at the one in [getting started](https://github.com/Dadangdut33/Speech-Translate/wiki/Getting-Started-&-Tips#-how-to-use-the-app)
+
 # 📌 Main Window
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/acb5edf3-bd44-4583-b519-b82c8a9c18a1)
