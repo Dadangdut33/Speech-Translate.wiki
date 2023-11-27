@@ -151,8 +151,8 @@ If you prefer cloning the app directly from git, you can follow the guide in [de
 # 📌 Tips
 
 - use `tiny`, `base`, or `small` model for record session to avoid crashing on low spec hardware
-- enable usage of `faster whisper` model if you want to use larger model on record session (enabled by default)
-- enable usage of `faster whisper` model for faster result (enabled by default)
+- enable usage of `faster whisper` model if you want to use larger model on record session 
+- enable usage of `faster whisper` model for faster result 
 - you can use the application fully offline if you only use `whisper` or if you have set up `libre translate` locally in your machine and set it in translate setting
 - do not disable word timestamps with `word_timestamps=False` for reliable segment timestamps
 - use `--vad True` for more accurate non-speech detection
@@ -162,3 +162,5 @@ If you prefer cloning the app directly from git, you can follow the guide in [de
 - enable `visualize_suppression` to visualize the differences between non-VAD and VAD options
 - if the non-speech/silence seems to be detected but the starting timestamps do not reflect that, then try to set `--min_word_dur 0`
 - Refining result is a great alternative to silence suppression (e.g. if VAD isn't effective)
+
+_* Some of these tips are taken directly from [stable-ts page](https://github.com/jianfch/stable-ts)_
