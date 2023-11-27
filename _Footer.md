@@ -1,1 +1,1 @@
-Go to [download page](https://github.com/Dadangdut33/Speech-Translate/releases) - [Wiki Home](https://github.com/Dadangdut33/Speech-Translate/wiki)
+Go to [download page](https://github.com/Dadangdut33/Speech-Translate/releases) - [Wiki Home](https://github.com/Dadangdut33/Speech-Translate/wiki) - [Code](https://github.com/Dadangdut33/Speech-Translate)
