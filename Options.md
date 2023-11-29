@@ -703,7 +703,6 @@ To folderize the result you can use / in the format. Example: {file}/{task-lang-
 
 Available parameters:
 
------------------------------------------------------------------------------
 ----- Parameters that can be used in any situation -----
 
 {strftime format such as %Y %m %d %H %M %f ...}
@@ -713,43 +712,54 @@ To see the full list of strftime format, see https://strftime.org/
 Will be replaced with the file name
 
 {lang-source}
-Will be replaced with the source language if available. Example: english
+Will be replaced with the source language if available. 
+Example: english
 
 {lang-target}
-Will be replaced with the target language if available. Example: french
+Will be replaced with the target language if available. 
+Example: french
 
 {transcribe-with}
-Will be replaced with the transcription model name if available. Example: tiny
+Will be replaced with the transcription model name if available. 
+Example: tiny
 
 {translate-with}
-Will be replaced with the translation engine name if available. Example: google translate
+Will be replaced with the translation engine name if available. 
+Example: google translate
 
-----------------------------------------------------------------------
 ----------- Parameters only related to task ------------
 
 {task}
-Will be replaced with the task name. Example: transcribed or translated
+Will be replaced with the task name. 
+Example: transcribed or translated
 
 {task-lang}
-Will be replaced with the task name alongside the language. Example: transcribed english or translated english to french
+Will be replaced with the task name alongside the language. 
+Example: transcribed english or translated english to french
 
 {task-with}
-Will be replaced with the task name alongside the model or engine name. Example: transcribed with tiny or translated with google translate
+Will be replaced with the task name alongside the model or engine name. 
+Example: transcribed with tiny or translated with google translate
 
 {task-lang-with}
-Will be replaced with the task name alongside the language and model or engine name. Example: transcribed english with tiny or translated english to french with google translate
+Will be replaced with the task name alongside the language and model or engine name. 
+Example: transcribed english with tiny or translated english to french with google translate
 
 {task-short}
-Will be replaced with the task name but shorten. Example: tc or tl
+Will be replaced with the task name but shorten. 
+Example: tc or tl
 
 {task-short-lang}
-Will be replaced with the task name but shorten and alongside the language. Example: tc english or tl english to french
+Will be replaced with the task name but shorten and alongside the language. 
+Example: tc english or tl english to french
 
 {task-short-with}
-Will be replaced with the task name but shorten and alongside the model or engine name. Example: tc tiny or tl google translate
+Will be replaced with the task name but shorten and alongside the model or engine name. 
+Example: tc tiny or tl google translate
 
 {task-short-lang-with}
-Will be replaced with the task name but shorten and alongside the language and model or engine name. Example: tc english with tiny or tl english to french with google translate
+Will be replaced with the task name but shorten and alongside the language and model or engine name. 
+Example: tc english with tiny or tl english to french with google translate
 ```
 
 # 📌 Translate
