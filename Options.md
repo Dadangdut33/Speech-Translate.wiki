@@ -304,7 +304,7 @@ Set the separator for the text result. (Default `\n`)
 
 # 📌 Whisper
 
-![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/a8f1c8f2-5b2d-49d0-8c0a-0c3b7cf7ebbd)
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/655e8646-a202-4110-b9d2-e0ecff02bd2d)
 
 ## Whisper Options
 
@@ -333,7 +333,6 @@ Number of candidates when sampling with non-zero temperature
 ##### Beam Size
 
 Number of beams in beam search, only applicable when temperature is zero
-
 
 #### Threshold
 
@@ -598,6 +597,8 @@ Command line arguments / parameters to be used. It has the same options as when 
 ```
 
 # 📌 File Export
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/5997a888-f8bc-4602-bcaa-3ff96c0a4e4e)
 
 ## Mode
 
