@@ -54,6 +54,7 @@ You can choose the following action:
 - About (Shortcut: `F1`)
 - Open Documentation / Wiki
 - Visit Repository
+- Check for Update
 
 ## Transcribe
 
