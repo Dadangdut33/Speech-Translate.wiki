@@ -14,7 +14,9 @@ A question mark ❓ will shows up when hovering over the widgets in the app to i
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/7837f085-308d-4609-8553-82b4bc07079d)
 
-### Live Transcription / Translation For Record Session
+## 👀 Overview of the setting window
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/865f9fd6-49f1-40b0-81f8-768db97a208f)
 
 **_❓ If you want to transcribe/translate speech live you can open a record session by click the record button_**
 
