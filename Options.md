@@ -230,9 +230,9 @@ You can download the model by pressing the download button. Each model have diff
 | medium |   769 M    |    `medium.en`     |      `medium`      |     ~5 GB     |      ~2x       |
 | large  |   1550 M   |        N/A         |      `large`       |    ~10 GB     |       1x       |
 
-# 📌 Record Options
+# 📌 Device - Record Options
 
-![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/2ac1490e-7d68-464b-8605-23076085418b)
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/9dab6136-fee4-4f04-ab07-3e6486c68dcf)
 
 ## Device Parameters
 
@@ -303,7 +303,7 @@ If set to auto, the user will need to select the VAD sensitivity to filter out t
 
 Set the separator for the text result. (Default `\n`)
 
-# 📌 Whisper
+# 📌 Whisper Options
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/655e8646-a202-4110-b9d2-e0ecff02bd2d)
 
@@ -597,7 +597,7 @@ Command line arguments / parameters to be used. It has the same options as when 
 * usage: --save_option "<option>"
 ```
 
-# 📌 File Export
+# 📌 File Export Options
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/5997a888-f8bc-4602-bcaa-3ff96c0a4e4e)
 
@@ -762,7 +762,7 @@ Will be replaced with the task name but shorten and alongside the language and m
 Example: tc english with tiny or tl english to french with google translate
 ```
 
-# 📌 Translate
+# 📌 Translate Options
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/c3bb7a10-b342-4a50-bb80-faed15cc1fc0)
 
@@ -800,7 +800,7 @@ Wether to use HTTPS or not.
 
 Wether to supress the warning if the API key is empty.
 
-# 📌 Textbox
+# 📌 Textbox Options
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/4096129b-54ae-498a-b14d-0f2d070ae305)
 
