@@ -2,7 +2,7 @@ The documentation below is for detailed on customizing the app. If you are just 
 
 # 📌 Main Window
 
-![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/acb5edf3-bd44-4583-b519-b82c8a9c18a1)
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/7643139f-de73-4020-ac2d-f2e14e6dc61a)
 
 ## Window Menubar
 
@@ -141,13 +141,21 @@ Import file to transcribe, will open its own modal window.
 
 # 📌 General Options
 
-![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/2ad2b32a-5972-42ce-ba11-9ff48b77353f)
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/5434cbf8-9fdc-417b-af77-add30db3b6ef)
 
 ## Application related
 
 ### Check for update on start
 
 Wether to check if there is any new update or not on every app startup. (Default `checked`)
+
+### Show audio visualizer (record)
+
+Wether to show the audio input visualizer when recording. (Default `checked`)
+
+### Show audio visualizer (setting)
+
+Wether to show the audio input visualizer in the setting menu. (Default `checked`)
 
 ### Supress hidden to tray notif
 
@@ -204,6 +212,10 @@ Set model folder location, to do it press the button on the right. Action availa
 - Empty model folder
 - Download model
 
+### Auto check model on start
+
+Wether to automatically check if the model is available on first opening setting menu. (Default `uncheked`)
+
 ### Model
 
 You can download the model by pressing the download button. Each model have different requirements and produce different result. You can read more about it [here](https://github.com/openai/whisper). 
@@ -216,9 +228,6 @@ You can download the model by pressing the download button. Each model have diff
 | small  |   244 M    |     `small.en`     |      `small`       |     ~2 GB     |      ~6x       |
 | medium |   769 M    |    `medium.en`     |      `medium`      |     ~5 GB     |      ~2x       |
 | large  |   1550 M   |        N/A         |      `large`       |    ~10 GB     |       1x       |
-
-
-Whisper model have 3 large version (v1, v2, and v3) but for now faster whisper only support v1 and v2. You can read more about it [here](https://github.com/guillaumekln/faster-whisper/issues/544)
 
 # 📌 Record Options
 
@@ -588,7 +597,9 @@ Command line arguments / parameters to be used. It has the same options as when 
 * usage: --save_option "<option>"
 ```
 
-## Export
+# 📌 File Export
+
+## Mode
 
 ### Mode
 
@@ -638,7 +649,11 @@ Can choose between the following:
 - TSV
 - CSV
 
-It is recommended to have the json output always enabled just in case you want to further modify the results with the `tool` menu in the main menu.
+It is recommended to have the json output always enabled just in case you want to further modify the results with the `tool` menu in the main menu
+
+### Visualize Supression
+
+Wether to visualize visualize which parts of the audio will likely be suppressed (i.e. marked as silent)
 
 ### Export folder
 
@@ -647,6 +662,26 @@ Set the export folder location
 ### Auto open
 
 Wether to auto open the export folder for file import
+
+## Limit Per Segment
+
+### Max Words
+
+Set the maximum number of words allowed in each segment. (Default `unset`)
+
+### Max Chars
+
+Set the maximum number of characters allowed in each segment. (Default `unset`)
+
+### Separate Method
+
+Wether to use line break or splitting into separate segments on split points. (Default `Split`)
+
+### Even Split
+
+Whether to evenly split a segment in length if it exceeds `max_chars` or `max_words`.
+
+## Naming Format
 
 ### Slice file start
 
@@ -661,29 +696,58 @@ Amount to slice the filename from the end
 Set the filename export format. The following are the options for it:
 
 ```
-Default value: %Y-%m-%d %H_%M {file}_{task}
+Default value: %Y-%m-%d %f {file}/{task-lang}
+To folderize the result you can use / in the format. Example: {file}/{task-lang-with}
 
-Available parameters: 
+Available parameters:
+
+-----------------------------------------------------------------------------
+----- Parameters that can be used in any situation -----
+
+{strftime format such as %Y %m %d %H %M %f ...}
+To see the full list of strftime format, see https://strftime.org/
+
 {file}
 Will be replaced with the file name
 
-{task}
-Will be replaced with the task name. (transcribe or translate)
-
-{task-short}
-Will be replaced with the task name but shorten. (tc or tl)
-
 {lang-source}
-Will be replaced with the source language
+Will be replaced with the source language if available. Example: english
 
 {lang-target}
-Will be replaced with the target language
+Will be replaced with the target language if available. Example: french
 
-{model}
-Will be replaced with the model name
+{transcribe-with}
+Will be replaced with the transcription model name if available. Example: tiny
 
-{engine}
-Will be replaced with the translation engine name
+{translate-with}
+Will be replaced with the translation engine name if available. Example: google translate
+
+----------------------------------------------------------------------
+----------- Parameters only related to task ------------
+
+{task}
+Will be replaced with the task name. Example: transcribed or translated
+
+{task-lang}
+Will be replaced with the task name alongside the language. Example: transcribed english or translated english to french
+
+{task-with}
+Will be replaced with the task name alongside the model or engine name. Example: transcribed with tiny or translated with google translate
+
+{task-lang-with}
+Will be replaced with the task name alongside the language and model or engine name. Example: transcribed english with tiny or translated english to french with google translate
+
+{task-short}
+Will be replaced with the task name but shorten. Example: tc or tl
+
+{task-short-lang}
+Will be replaced with the task name but shorten and alongside the language. Example: tc english or tl english to french
+
+{task-short-with}
+Will be replaced with the task name but shorten and alongside the model or engine name. Example: tc tiny or tl google translate
+
+{task-short-lang-with}
+Will be replaced with the task name but shorten and alongside the language and model or engine name. Example: tc english with tiny or tl english to french with google translate
 ```
 
 # 📌 Translate
@@ -766,9 +830,3 @@ Set the colorize per. You can choose between the following:
 - Word
 
 You can only choose one of the option.
-
-### Parsing
-
-#### Parse arabic character
-
-Wether to parse arabic character to a unicode character for tkinter to show it properly. (Default `checked`)
