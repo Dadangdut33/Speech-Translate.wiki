@@ -18,7 +18,7 @@ A question mark ❓ will shows up when hovering over the widgets in the app to i
 
 **_❓ If you want to transcribe/translate speech live you can open a record session by click the record button_**
 
-**👆 When you click the record button this window will pop up**
+**🖱️ When you click the record button this window will pop up**
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/656b8287-0767-4383-b54d-a2b3a7df432c)
 
@@ -34,17 +34,50 @@ A question mark ❓ will shows up when hovering over the widgets in the app to i
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/d0086211-1874-4ed0-9363-2ef37a6ff9a3)
 
-**👆 Clicking import will open this menu to import files**
+### File operation
+
+#### **🖱️ Clicking import will open this menu to import files**
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/487833c0-cbcc-4603-b35b-d7b3c7c67724)
 
-**👆 Cliking on tools on the other hand will open up selection of _tools_ to choose from**
+#### **🖱️ Cliking on tools on the other hand will open up selection of _tools_ to choose from**
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/0da16132-51d9-4832-9be7-ab36f9914053)
 
-click at align results ....
+#### **🖱️ Cliking at align results will open this window**
 
+_This can be used to aligned/synced Audio with plain text or json result on word-level._
 
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/ea0ddd05-3f58-43da-9c78-4d5b477835e2)
+
+#### **🖱️ Cliking at refine results will open this window**
+
+_This can be used to be further improved timestamps._
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/b864cabb-3a3d-4c13-9586-698cf3e34978)
+
+#### **🖱️ Cliking at translate results will open this window**
+
+_This can be used to translate result that you get from transcribing a file._
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/9602dcaa-3d5c-448d-9310-6d50e4dd8d02)
+
+# 📌 Tips
+
+- use `tiny`, `base`, or `small` model for record session to avoid crashing on low spec hardware
+- enable usage of `faster whisper` model if you want to use larger model on record session 
+- enable usage of `faster whisper` model for faster result 
+- you can use the application fully offline if you only use `whisper` or if you have set up `libre translate` locally in your machine and set it in translate setting
+- do not disable word timestamps with `word_timestamps=False` for reliable segment timestamps
+- use `--vad True` for more accurate non-speech detection
+- use `--demucs True` to isolate vocals with [Demucs](https://github.com/facebookresearch/demucs); it is also effective at isolating vocals even if there is no music
+- use `--demucs True` and `--vad True` for music
+- set `--dq True` for usage without faster whisper to enable dynamic quantization for inference on CPU
+- enable `visualize_suppression` to visualize the differences between non-VAD and VAD options
+- if the non-speech/silence seems to be detected but the starting timestamps do not reflect that, then try to set `--min_word_dur 0`
+- Refining result is a great alternative to silence suppression (e.g. if VAD isn't effective)
+
+_* Some of these tips are taken directly from [stable-ts page](https://github.com/jianfch/stable-ts)_
 
 # 📜 Requirements
 
@@ -147,20 +180,3 @@ You can then run the program by typing `speech-translate` in your terminal/conso
 ## Git cloning
 
 If you prefer cloning the app directly from git, you can follow the guide in [development](https://github.com/Dadangdut33/Speech-Translate/wiki/Development) instead. Doing it this way might also provide a more stable environment.
-
-# 📌 Tips
-
-- use `tiny`, `base`, or `small` model for record session to avoid crashing on low spec hardware
-- enable usage of `faster whisper` model if you want to use larger model on record session 
-- enable usage of `faster whisper` model for faster result 
-- you can use the application fully offline if you only use `whisper` or if you have set up `libre translate` locally in your machine and set it in translate setting
-- do not disable word timestamps with `word_timestamps=False` for reliable segment timestamps
-- use `--vad True` for more accurate non-speech detection
-- use `--demucs True` to isolate vocals with [Demucs](https://github.com/facebookresearch/demucs); it is also effective at isolating vocals even if there is no music
-- use `--demucs True` and `--vad True` for music
-- set `--dq True` for usage without faster whisper to enable dynamic quantization for inference on CPU
-- enable `visualize_suppression` to visualize the differences between non-VAD and VAD options
-- if the non-speech/silence seems to be detected but the starting timestamps do not reflect that, then try to set `--min_word_dur 0`
-- Refining result is a great alternative to silence suppression (e.g. if VAD isn't effective)
-
-_* Some of these tips are taken directly from [stable-ts page](https://github.com/jianfch/stable-ts)_
