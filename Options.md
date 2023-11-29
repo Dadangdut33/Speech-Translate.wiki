@@ -1,4 +1,4 @@
-The documentation below is more detailed and textual for customizing the app. If you just getting started you can check the getting started guide you at the one in [getting started](https://github.com/Dadangdut33/Speech-Translate/wiki/Getting-Started-&-Tips#-how-to-use-the-app)
+The documentation below is for detailed on customizing the app. If you are just getting started you can check the getting started guide at [getting started](https://github.com/Dadangdut33/Speech-Translate/wiki/Getting-Started-&-Tips#-how-to-use-the-app)
 
 # 📌 Main Window
 
