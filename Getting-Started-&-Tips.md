@@ -24,7 +24,7 @@ A question mark ❓ will shows up when hovering over the widgets in the app to i
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/656b8287-0767-4383-b54d-a2b3a7df432c)
 
-**❓ You also show the results of the live recording session in a _subtitle window_ by 👆 clicking on the menubar -> show**
+**❓ You can also show the results of the live recording session in a _subtitle window_ by 👆 clicking on the menubar -> show**
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/ccc95c3d-3bee-40b7-b428-1920f4044c7b)
 
