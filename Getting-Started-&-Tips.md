@@ -4,7 +4,7 @@ Before using the application, please take a look at the article below:
 
 **_Here are some guide containing visual instruction and information on how to use the app_**
 
-## 👀 Your mouse/pointer may reveal information / hint
+## 👀 Your mouse/pointer may reveal information/hint
 
 A question mark ❓ will shows up when hovering over the widgets in the app to indicate that there is a tooltip containing hint for that certain widget
 
