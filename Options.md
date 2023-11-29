@@ -802,7 +802,7 @@ Wether to supress the warning if the API key is empty.
 
 # 📌 Textbox
 
-![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/32d712da-67b2-4a96-ab52-9b8be590d0bf)
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/4096129b-54ae-498a-b14d-0f2d070ae305)
 
 ## Each Window Textbox
 
