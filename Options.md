@@ -695,7 +695,7 @@ Amount to slice the filename from the end
 
 ### Export format
 
-Set the filename export format. The following are the options for it:
+Set the filename export format. It is recommended to always have one of the task format set because without it the file might get mixed up and could be overwritten. The following are the options for all the export format:
 
 ```
 Default value: %Y-%m-%d %f {file}/{task-lang}
