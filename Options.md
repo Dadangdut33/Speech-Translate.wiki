@@ -18,23 +18,25 @@ You can choose the following action:
 
 You can choose the following action:
 
-- Settings    (Shortcut: `F2`) - Open the settings menu
-- Log         (Shortcut: `Ctrl + F1`) - Open log window
-- Export Directory - Open export directory
-- Log Directory - Open log directory
-- Model Directory - Open model directory
-
+- Settings (Shortcut: `F2`) \
+Open the settings menu
+- Log (Shortcut: `Ctrl + F1`) \
+Open log window
+- Export Directory \
+Open export directory
+- Log Directory \
+Open log directory
+- Model Directory \
+Open model directory
 
 ### Show
 
 You can choose the following action:
 
-- Transcribed speech subtitle window (Shortcut: `F3`)
-
+- Transcribed speech subtitle window (Shortcut: `F3`) \
 Shows the result of the transcription in recording session but in a detached window just like a subtitle box.
 
-- Translated speech subtitle window (Shortcut: `F4`)
-
+- Translated speech subtitle window (Shortcut: `F4`) \
 Shows the result of the translation in recording session but in a detached window just like a subtitle box.
 
 **Preview:**
