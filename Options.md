@@ -18,13 +18,12 @@ You can choose the following action:
 
 You can choose the following action:
 
-- Settings    (Shortcut: `F2`)
+- Settings    (Shortcut: `F2`) - Open the settings menu
+- Log         (Shortcut: `Ctrl + F1`) - Open log window
+- Export Directory - Open export directory
+- Log Directory - Open log directory
+- Model Directory - Open model directory
 
-Open the settings menu
-
-- Log         (Shortcut: `Ctrl + F1`)
-
-Open log window
 
 ### Show
 
@@ -38,11 +37,13 @@ Shows the result of the transcription in recording session but in a detached win
 
 Shows the result of the translation in recording session but in a detached window just like a subtitle box.
 
-Preview:
+**Preview:**
 
 ![](https://github.com/Dadangdut33/Speech-Translate/raw/master/preview/13.png)
 
 **Windows** user can further customize it to remove the background by `right clicking the window` and choosing the `clickthrough/transparent` option.
+
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/669adafb-a4d9-494a-bbef-76ea230bead0)
 
 ### Help
 
