@@ -45,9 +45,10 @@ Run.py
 ├── 🗀 ui/             -> location of code for the UI of the app
 ├── 🗀 utils/          -> location of code for the utility function of the app
 │ _constants.py      -> constants variable
-│ logging.py        -> logger setup
+│ _logging.py        -> logger setup
 │ _path.py           -> path/location needed for the app
-│ globals.py         -> containing bridge class to get around circular import, also have the setting json class instantiated here
+| _version.py        -> app and setting version
+│ linker.py          -> containing bridge class to get around circular import, also have the setting json class instantiated here
 ```
 
 The main function to start the app itself is located in ui/window/main.py
