@@ -59,7 +59,7 @@ The GUI of the app is made using tkinter, a very simple gui library. For the the
 
 ## ❓ linker.py
 
-To communicate with the other units of the code, we use `linker.py`, in there we instantiate `BridgeClass` as `gc` and then use it to store reference to other class needed in the app. I know that there are other ways to do it but i think this one works just fine.
+To communicate with the other units of the code, we use `linker.py`, in there we instantiate `BridgeClass` as `bc` and then use it to store reference to other class needed in the app. I know that there are other ways to do it but i think this one works just fine.
 
 ## ❓ The starting script
 
