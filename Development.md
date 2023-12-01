@@ -67,4 +67,4 @@ The main code to start the app is located at `speech_translate/__main__.py`. In 
 
 ## Compatibility
 
-This project should be compatible with Windows (preferrably windows 10 or later) and other platforms. But I haven't tested it extensively on other platforms. If you find any bugs or issues, feel free to create an issue.
+This project should be compatible with Windows and other platforms. But I only tested it extensively on Windows. If you find any bugs or issues, feel free to create an issue.
