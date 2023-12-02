@@ -41,14 +41,18 @@ The architecture of the code is fairly simple with the code located inside the `
 Run.py
 │
 ├── 🗀 assets/         -> folder to store assets of the app
+│   └── ...
 ├── 🗀 theme/          -> folder to store theme of the app
+│   └── ...
 ├── 🗀 ui/             -> location of code for the UI of the app
+│   └── ...
 ├── 🗀 utils/          -> location of code for the utility function of the app
-│ _constants.py      -> constants variable
-│ _logging.py        -> logger setup
-│ _path.py           -> path/location needed for the app
-| _version.py        -> app and setting version
-│ linker.py          -> containing bridge class to get around circular import, also have the setting json class instantiated here
+│   └── ...
+├── _constants.py      -> constants variable
+├── _logging.py        -> logger setup
+├── _path.py           -> path/location needed for the app
+├── _version.py        -> app and setting version
+└── linker.py          -> containing bridge class to get around circular import, also have the setting json class instantiated here
 ```
 
 The main function to start the app itself is located in ui/window/main.py
