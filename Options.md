@@ -471,6 +471,11 @@ Command line arguments / parameters to be used. It has the same options as when 
 * type: bool, default False
 * usage: --demucs True
 
+# [demucs_output]
+* path(s) to save the vocals isolated by Demucs as WAV file(s); ignored if [demucs]=False
+* type: str
+* usage: --demucs_output "<path>"
+
 # [only_voice_freq]
 * description: whether to only use sound between 200 - 5000 Hz, where the majority of human speech is.
 * type: bool
@@ -505,16 +510,6 @@ Command line arguments / parameters to be used. It has the same options as when 
 * description: whether to use progressive filling highlights for karaoke effect (only for ASS outputs)
 * type: bool, default False
 * usage: --karaoke True
-
-# [length_penalty]
-* description: optional token length penalty coefficient (alpha) as in https://arxiv.org/abs/1609.08144, uses simple length normalization by default
-* type: float
-* usage: --length_penalty <value>
-
-# [fp16]
-* description: whether to perform inference in fp16; True by default
-* type: bool, default True
-* usage: --fp16
 
 # [threads]
 * description: number of threads used by torch for CPU inference; supercedes MKL_NUM_THREADS/OMP_NUM_THREADS
