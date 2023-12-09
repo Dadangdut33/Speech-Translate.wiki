@@ -8,11 +8,12 @@ This app is developed using python version `3.11.6` but it should work with pyth
 
 For development, you might need to have [Build tools for Visual Studio](https://visualstudio.microsoft.com/visual-cpp-build-tools/) installed
 
-1. First make sure that you have clone the repository by doing git `clone https://github.com/Dadangdut33/Speech-Translate.git`
-2. After that, it is recommended to make a virtual environment by doing `python -m venv .venv`
-3. Activate your virtual environment
-4. Install all the necessary dependencies by running `pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu118` if you are using GPU or `pip install -r requirements.txt` if you are using CPU.
-5. You should be ready now 👍
+1. Clone the repo with its submodules by running `git clone --recurse-submodules https://github.com/Dadangdut33/Speech-Translate.git``
+2. Cd into the project directory
+3. Create a [virtual environment](https://docs.python.org/3/library/venv) by running `python -m venv venv`
+4. [Activate your virtual environment](https://docs.python.org/3/library/venv.html#how-venvs-work)
+5. Install all the dependencies needed by running `pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu118` if you are using GPU or `pip install -r requirements.txt` if you are using CPU.
+6. You should be ready now 👍
 
 The `--extra-index-url` is needed to install CUDA version of pytorch and for this one we are using CUDA 11.8. If your device is not compatilbe or you need to use other version of CUDA you can check the previous pytorch version in this [link](https://pytorch.org/get-started/previous-versions/) or [this](https://download.pytorch.org/whl/torch_stable.html).
 
@@ -29,9 +30,9 @@ The pre compiled version in this project is built using cx_freeze, we have provi
 
 To compile it into an exe run `python build.py build_exe` in the **root directory**. This will produce a folder containing the compiled project alongside an executable in the `build` directory. After that, use innosetup script to create an installer. You can use the provided [installer.iss](./installer.iss) to create the installer. 
 
-## 🧹 Linter / Formatter
+## 🧹 Linter - Formatter
 
-I use vscode with the default pylance, ruff, and yapf to provide linter and formatter for this project. There is a config for it in the [.vscode](https://github.com/Dadangdut33/Speech-Translate/blob/master/.vscode) folder
+I use vscode with the `pylance` and `isort` for the formatter of this project. The linter is provided using `pylint`. There is a config for it in the [.vscode](https://github.com/Dadangdut33/Speech-Translate/blob/master/.vscode) folder
 
 ## 📂 Architecture
 
