@@ -97,35 +97,6 @@ Make sure that your machine meets the following requirement:
 
 - Speaker input only work on windows 8 and above.
 - Internet connection (for translation with API)
-- [FFmpeg](https://ffmpeg.org/) is required to be installed and added to the PATH environment variable. You can do it when prompted in the app, or you can download it [here](https://ffmpeg.org/download.html) and add it to your path manually. Alternatively, you can also download and add it to path automatically by using the following commands:
-
-```bash
-# on Windows using powershell (Also included in the release page, and can be run by right clicking and selecting "Run with PowerShell")
-# Must be run in an elevated PowerShell prompt (Run as administrator)
-Set-ExecutionPolicy RemoteSigned -Scope CurrentUser # Optional: Needed to run a remote script the first time
-& ([scriptblock]::Create(
-     (New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/Dadangdut33/Speech-Translate/master/install_ffmpeg.ps1')
-  )) -webdl
-
-# on Windows using Winget (Default package manager for Windows 10 and above)
-winget install --id=Gyan.FFmpeg  -e
-
-# on Windows using Chocolatey (https://chocolatey.org/)
-choco install ffmpeg
-
-# on Windows using Scoop (https://scoop.sh/)
-scoop install ffmpeg
-
-# on Ubuntu or Debian
-sudo apt update && sudo apt install ffmpeg
-
-# on Arch Linux
-sudo pacman -S ffmpeg
-
-# on MacOS using Homebrew (https://brew.sh/)
-brew install ffmpeg
-```
-
 - Recommended to have capable [GPU with CUDA compatibility](https://developer.nvidia.com/cuda-gpus) (prebuilt version is using CUDA 11.8) to run each model. Each whisper model has different requirements, for more information you can check it directly at the [whisper repository](https://github.com/openai/whisper).
 
 |  Size  | Parameters | English-only model | Multilingual model | Required VRAM | Relative speed |
