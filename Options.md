@@ -2,7 +2,7 @@ The documentation below is for detailed on customizing the app. If you are just 
 
 # 📌 Main Window
 
-![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/7643139f-de73-4020-ac2d-f2e14e6dc61a)
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/8eb2df3f-dc03-4b93-a5fa-c14b6436e7c6)
 
 ## Window Menubar
 
@@ -142,13 +142,25 @@ Import file to transcribe, will open its own modal window.
 
 # 📌 General Options
 
-![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/5434cbf8-9fdc-417b-af77-add30db3b6ef)
+![image](https://github.com/Dadangdut33/Speech-Translate/raw/master/preview/2.png)
 
 ## Application related
 
 ### Check for update on start
 
 Wether to check if there is any new update or not on every app startup. (Default `checked`)
+
+### Ask confirmation before recording
+
+Wethere to ask for confirmation when the recording button is pressed
+
+### Supress hidden to tray notif
+
+Wether to suppress the notification to show that the app is now hidden to tray. (Default `unchecked`)
+
+### Supress device warning
+
+Wether to supress any warning that might show up related to device. (Default `unchecked`)
 
 ### Show audio visualizer (record)
 
@@ -158,13 +170,9 @@ Wether to show the audio input visualizer when recording. (Default `checked`)
 
 Wether to show the audio input visualizer in the setting menu. (Default `checked`)
 
-### Supress hidden to tray notif
+### Theme
 
-Wether to suppress the notification to show that the app is now hidden to tray. (Default `unchecked`)
-
-### Supress device warning
-
-Wether to supress any warning that might show up related to device. (Default `unchecked`)
+By default, the app is bundled with the [sun valley](https://github.com/rdbende/Sun-Valley-ttk-theme/) custom theme. You should also be able to add custom theme with some limitation and instruction located in the [readme in the theme folder](https://github.com/Dadangdut33/Speech-Translate/blob/master/speech_translate/theme/readme.txt).
 
 ## Logging
 
@@ -232,12 +240,13 @@ You can download the model by pressing the download button. Each model have diff
 
 # 📌 Device - Record Options
 
-![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/9dab6136-fee4-4f04-ab07-3e6486c68dcf)
+![image](https://github.com/Dadangdut33/Speech-Translate/raw/master/preview/3.png)
 
 ## Device Parameters
 
 > [!NOTE]  
-> Speaker input only works on windows 8 and above
+> Speaker input only works on windows 8 and above. \
+Alternatively, you can make a loopback to capture your system audio as virtual input (like mic input) by using this guide/tool: [(Voicemeeter on Windows)](https://voicemeeter.com/) - [(YT Tutorial)](https://youtu.be/m6rp9lkiFBU) - [(pavucontrol on Ubuntu with PulseAudio)](https://wiki.ubuntu.com/record_system_sound) - [(blackhole on MacOS)](https://github.com/ExistentialAudio/BlackHole)
 
 ### Sample Rate
 
@@ -271,6 +280,8 @@ Set the rate for transcribing the audio in milisecond. (Default `300`)
 
 Conversion method to feed to the whisper model. (Default is using `Numpy Array`)
 
+Numpy array is the default and recommended method. It is faster and more efficient, but if there are any errors related to device or conversion in the record session, try using the temporary wav file method. Temporary wav file is a little slower and less efficient but might be more accurate in some cases. When using wav file, the I/O process of the recorded wav file might slow down the performance of the app significantly, especially on long buffers. Both setting will resample the audio to a 16k hz sample rate. Difference is, numpy array uses scipy to resample the audio while temporary wav file uses default from whisper.
+
 ##### Numpy Array
 
 Use numpy array to feed to the model. This method is faster because of no need to write out the audio to wav file.
@@ -279,6 +290,10 @@ Use numpy array to feed to the model. This method is faster because of no need t
 
 Use temporary wav file to feed to the model. Using this might slow down the process because of the File IO operation. Using this might help fix error related to device (which rarely happens). When both VAD and Demucs are enabled in record session, this option will be used automatically.
 
+### Min Buffer
+
+Set minimum buffer input (in seconds) for the input to be considered as a valid input. This means that the input must be at least x seconds long before being passed to Whisper to get the result. (Default: `0.4`)
+
 ### Max Buffer
 
 Set the maximum buffer size for the audio in seconds. (Default `10`)
@@ -286,6 +301,10 @@ Set the maximum buffer size for the audio in seconds. (Default `10`)
 ### Max Sentences
 
 Set max number of sentences. **One sentence** equals to one buffer. So if max buffer is 10 seconds, the words that are in those 10 seconds is the sentence. (Default `5`)
+
+### Set no limit to sentences
+
+If enabled will remove the limit for the result saved in memory when recording
 
 ### Enable Threshold
 
@@ -297,6 +316,14 @@ If set to auto, will use VAD (voice activity detection) for the threshold. The V
 
 If set to auto, the user will need to select the VAD sensitivity to filter out the noise. The higher the sensitivity, the more noise will be filtered out. If not set to auto, the user will need to set the threshold manually.
 
+### Break buffer on silence
+
+Wether to automatically break the buffer when silence is found for more than 1 second.
+
+### Use silero
+
+Wether to use [Silero Vad](https://github.com/snakers4/silero-vad) alongside WebRTC VAD (Note that this option might not be available on every device option)
+
 ## Result
 
 ### Text Separator
@@ -305,7 +332,7 @@ Set the separator for the text result. (Default `\n`)
 
 # 📌 Whisper Options
 
-![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/655e8646-a202-4110-b9d2-e0ecff02bd2d)
+![image](https://github.com/Dadangdut33/Speech-Translate/raw/master/preview/4.png)
 
 ## Whisper Options
 
@@ -319,8 +346,8 @@ Wether to use faster whisper or not. (Default `checked`)
 
 Set the decoding preset. (Default `Beam Search`). You can choose between the following:
 
-- Greedy, greedy will set the temperature parameter to 0.0 with both best of and beam size set to none
-- Beam Search, beam search will set the temperature parameter with fallback of 0.2, so the temperature is 0.0 0.2 0.4 0.6 0.8 1.0, both best of and beam size are set to 5
+- Greedy, greedy will set the temperature parameter to 0.0 with both best, beam size, and patience set to none
+- Beam Search, beam search will set the temperature parameter with fallback of 0.2, so the temperature is 0.0 0.2 0.4 0.6 0.8 1.0, both best of and beam size are set to 3 and patience is set to 1
 - Custom, set your own decoding option
 
 ##### Temperature
@@ -339,27 +366,43 @@ Number of beams in beam search, only applicable when temperature is zero
 
 ##### Compression Ratio Threshold
 
-If the gzip compression ratio is higher than this value, treat the decoding as failed
+If the gzip compression ratio is higher than this value, treat the decoding as failed. (Default is 2.4)
 
 ##### Log Probability Threshold
 
-If the average log probability is lower than this value, treat the decoding as failed
+If the average log probability is lower than this value, treat the decoding as failed. (Default is -1.0)
 
 ##### No Speech Threshold
 
-If the probability of the <|nospeech|> token is higher than this value AND the decoding has failed due to `logprob_threshold`, consider the segment as silence
+If the probability of the <|nospeech|> token is higher than this value AND the decoding has failed due to `logprob_threshold`, consider the segment as silence. (Default is 0.72)
 
 ### Initial Prompt
 
-Optional text to provide as a prompt for the first window
+Optional text to provide as a prompt for the first window. (Default is empty)
+
+### Prefix
+
+Optional text to prefix the current context. (Default is empty)
 
 ### Supress Token
 
-Comma-separated list of token ids to suppress during sampling. '-1' will suppress most special characters except common punctuations
+Comma-separated list of token ids to suppress during sampling. '-1' will suppress most special characters except common punctuations. (Default is empty)
+
+### Max Initial Timestamp
+
+Maximum initial timestamp to use for the first window. (Default is `1.0`)
+
+### Suppress Blank
+
+If true will suppress blank output. (Default is `checked`)
 
 ### Condition on previous text
 
-if True, provide the previous output of the model as a prompt for the next window, disabling may make the text inconsistent across windows, 
+if True, provide the previous output of the model as a prompt for the next window, disabling may make the text inconsistent across windows. (Default is `checked`)
+
+### FP16
+
+If true, will use fp16 for inference. (Default is `checked`)
 
 ### Raw Arguments 
 
@@ -547,9 +590,39 @@ Command line arguments / parameters to be used. It has the same options as when 
 * usage: --save_option "<option>"
 ```
 
+## Filter Hallucination
+
+### Filter record / file import
+
+Wether to enable postprocessing result by filtering it
+
+### Filter path
+
+The path to the filter file (.json) containing all the filter in differetent languages supported by Whisper. [Base filter file](https://github.com/Dadangdut33/Speech-Translate/blob/master/speech_translate/assets/base_hallucination_filter.json) is provided by default, user can customize it if they want.
+
+### Ignore Punctuations 
+
+Punctuation to ignore when filtering. (Default `"',.?!`)
+
+### Strip
+
+Wether to strip any space when filtering. (Default is `checked`)
+
+### Case sensitive
+
+Wether the case of the string needs to match. (Default is `unchecked`)
+
+### Similarity rate
+
+Similarity rate to use when not using "Exact match" for comparing the filter an the result in the segment. (Default is `0.75`)
+
+### Exact match
+
+Wethere the string need to be exactly the same as the reult in the segmenet to be removed. (Default is `unchecked` for record and `checked` for file import)
+
 # 📌 File Export Options
 
-![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/5997a888-f8bc-4602-bcaa-3ff96c0a4e4e)
+![image](https://github.com/Dadangdut33/Speech-Translate/raw/master/preview/4-5.png)
 
 ## Mode
 
@@ -614,6 +687,18 @@ Set the export folder location
 ### Auto open
 
 Wether to auto open the export folder for file import
+
+## Result Modification
+
+### Remove repetition
+
+Wether to enable remove words that repeat consecutively.
+
+Example 1: "This is is is a test." -> "This is a test."
+If you set max words to 1, it will remove the last two "is".
+            
+Example 2: "This is is is a test this is a test." -> "This is a test."
+If you set max words to 4, it will remove the second " is" and third " is", then remove the last "this is a test". "this is a test" will get remove ' because it consists of 4 words and the max words is 4.
 
 ## Limit Per Segment
 
@@ -714,7 +799,7 @@ Example: tc english with tiny or tl english to french with google translate
 
 # 📌 Translate Options
 
-![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/c3bb7a10-b342-4a50-bb80-faed15cc1fc0)
+![image](https://github.com/Dadangdut33/Speech-Translate/raw/master/preview/5.png)
 
 ## Options
 
@@ -752,7 +837,7 @@ Wether to supress the warning if the API key is empty.
 
 # 📌 Textbox Options
 
-![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/4096129b-54ae-498a-b14d-0f2d070ae305)
+![image](https://github.com/Dadangdut33/Speech-Translate/raw/master/preview/6.png)
 
 ## Each Window Textbox
 
@@ -771,6 +856,10 @@ Set the font for the textbox.
 ### Colorize text based on confidence value when available
 
 Wether to colorize the text based on confidence value when available. (Default `checked`)
+
+### Auto scroll
+
+Wether to automatically scroll to the bottom when new text is added
 
 ## Other
 
