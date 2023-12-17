@@ -16,7 +16,7 @@
   <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/1.png?raw=true" width="700" alt="Speech Translate Preview">
 </p>
 
-<details close>
+<details open>
   <summary>Preview - Usage</summary>
   <p align="center">
     <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/7.png?raw=true " width="700" alt="Record">
@@ -32,7 +32,7 @@
   </p>
 </details>
 
-<details close>
+<details open>
   <summary>Preview - Setting</summary>
   <p align="center">
     <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/2.png?raw=true" width="700" alt="Setting - General">
