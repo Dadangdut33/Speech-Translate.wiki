@@ -64,12 +64,13 @@ _This can be used to translate result that you get from transcribing a file._
 
 ![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/9602dcaa-3d5c-448d-9310-6d50e4dd8d02)
 
-# 📌 Tips
+# 📌 Usage Tips
 
-- use `tiny`, `base`, or `small` model for record session to avoid crashing on low spec hardware
-- enable usage of `faster whisper` model if you want to use larger model on record session 
-- enable usage of `faster whisper` model for faster result 
 - you can use the application fully offline if you only use `whisper` or if you have set up `libre translate` locally in your machine and set it in translate setting
+- you can remove the limit of the recorded sentence by enabling the `set no limit to sentences` in the `setting -> device -record`
+- use `tiny`, `base`, or `small` model for record session to avoid crashing on low spec hardware
+- enable the usage of `faster whisper` model if you want to use larger model on record session 
+- enable the usage of `faster whisper` model for faster result 
 - do not disable word timestamps with `word_timestamps=False` for reliable segment timestamps
 - use `--vad True` for more accurate non-speech detection
 - use `--demucs True` to isolate vocals with [Demucs](https://github.com/facebookresearch/demucs); it is also effective at isolating vocals even if there is no music
@@ -85,35 +86,36 @@ _* Some of these tips are taken directly from [stable-ts page](https://github.co
 
 Make sure that your machine meets the following requirement:
 
-- Compatible OS: 
+- Compatible OS Installation:
 
-|    OS       | Prebuilt binary | As a module |
-|:-----------:|:---------------:|:-----------:|
-|    Windows  |        ✔️       |     ✔️     |
-|    MacOS    |        ❌       |     ✔️     |
-|    Linux    |        ❌       |     ✔️     |
+|   OS    | Installation from Prebuilt binary | Installation as a Module | Installation from Git |
+| :-----: | :-------------------------------: | :----------------------: | :-------------------: |
+| Windows |                ✔️                 |            ✔️            |          ✔️           |
+|  MacOS  |                ❌                 |            ✔️            |          ✔️           |
+|  Linux  |                ❌                 |            ✔️            |          ✔️           |
 
-\* Python 3.8 or later (3.11 is recommended) for **installation as module.**
+\* Python 3.8 or later (3.11 is recommended) for installation as module.
 
-- Speaker input only work on windows 8 and above.
-- Internet connection (for translation with API & downloading model)
-- Recommended to have capable [GPU with CUDA compatibility](https://developer.nvidia.com/cuda-gpus) (prebuilt version is using CUDA 11.8) to run each model. Each whisper model has different requirements, for more information you can check it directly at the [whisper repository](https://github.com/openai/whisper).
+- **Speaker input** only work on _windows 8 and above_ (Alternatively, you can make a loopback to capture your system audio as virtual input (like mic input) by using this guide/tool: [[Voicemeeter on Windows]](https://voicemeeter.com/)/[[YT Tutorial]](https://youtu.be/m6rp9lkiFBU) - [[pavucontrol on Ubuntu with PulseAudio]](https://wiki.ubuntu.com/record_system_sound) - [[blackhole on MacOS]](https://github.com/ExistentialAudio/BlackHole))
+- Internet connection is needed **only for translation with API & downloading models** (If you want to go fully offline, you can setup [LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) on your local machine and set it up in the [app settings](https://github.com/Dadangdut33/Speech-Translate/wiki/Options#libre-translate-setting))
+- **Recommended** to have `Segoe UI` font installed on your system for best UI experience (For OS other than windows, you can see this: [Ubuntu](https://github.com/mrbvrz/segoe-ui-linux) - [MacOS](https://github.com/tejasraman/segoe-ui-macos))
+- **Recommended** to have capable [GPU with CUDA compatibility](https://developer.nvidia.com/cuda-gpus) (prebuilt version is using CUDA 11.8) for faster result. Each whisper model has different requirements, for more information you can check it directly at the [whisper repository](https://github.com/openai/whisper).
 
-|  Size  | Parameters | English-only model | Multilingual model | Required VRAM | Relative speed |
-|:------:|:----------:|:------------------:|:------------------:|:-------------:|:--------------:|
-|  tiny  |    39 M    |     `tiny.en`      |       `tiny`       |     ~1 GB     |      ~32x      |
-|  base  |    74 M    |     `base.en`      |       `base`       |     ~1 GB     |      ~16x      |
-| small  |   244 M    |     `small.en`     |      `small`       |     ~2 GB     |      ~6x       |
-| medium |   769 M    |    `medium.en`     |      `medium`      |     ~5 GB     |      ~2x       |
-| large  |   1550 M   |        N/A         |      `large`       |    ~10 GB     |       1x       |
+|  Size  | Parameters | Required VRAM | Relative speed |
+| :----: | :--------: | :-----------: | :------------: |
+|  tiny  |    39 M    |     ~1 GB     |      ~32x      |
+|  base  |    74 M    |     ~1 GB     |      ~16x      |
+| small  |   244 M    |     ~2 GB     |      ~6x       |
+| medium |   769 M    |     ~5 GB     |      ~2x       |
+| large  |   1550 M   |    ~10 GB     |       1x       |
 
-\* This information is also available in the app (hover over the model selection in the app and there will be a tooltip about the model info). Also note that when using faster-whisper, the speed will be significantly faster and the model size will be reduced depending on the usage, for more information about this please visit [faster-whisper repository](https://github.com/guillaumekln/faster-whisper)
+\* This information is also available in the app (hover over the model selection in the app and there will be a tooltip about the model info). Also note that when using faster-whisper, the model speed will be significantly faster and have smaller vram usage, for more information about this please visit [faster-whisper repository](https://github.com/guillaumekln/faster-whisper)
 
 # 🔧 Installation
 
 In general, you can install `speech translate` with these methods:
 
-## From Prebuilt Binary
+## From Prebuilt Binary (.exe)
 
 > [!NOTE]  
 > The prebuilt binary is shipped with CUDA 11.8, so it will only work with GPU that has CUDA 11.8 compatibility. If your GPU is not compatible, you can try [installation as module](#as-a-module) or [from git](#git-cloning) below.
@@ -123,6 +125,8 @@ In general, you can install `speech translate` with these methods:
 3. Run the program
 4. Set the settings to your liking
 5. Enjoy!
+
+
 ## As A Module
 
 > [!NOTE]  
@@ -142,13 +146,14 @@ To install as module, we can use pip, with the following command.
   
   `pip install -U git+https://github.com/Dadangdut33/Speech-Translate.git`
 
+
 You can then run the program by typing `speech-translate` in your terminal/console. Alternatively, when installing as a module, you can also clone the repo and install it locally by running `pip install -e .` in the project directory. (Don't forget to add `--extra-index-url` if you want to install with GPU support)
 
 **Notes For Installation as Module:**
 
 - If you are **updating from an older version**, you need to add `--upgrade --force-reinstall` at the end of the command, if the update does not need new dependencies you can add `--no-deps` at the end of the command to speed up the installation process.
 - If you want to **install** from a **specific branch or commit**, you can do it by adding `@branch_name` or `@commit_hash` at the end of the url. Example: `pip install -U git+https://github.com/Dadangdut33/Speech-Translate.git@dev --extra-index-url https://download.pytorch.org/whl/cu118`
-- The **--extra-index-url here might not always be up to date or compatible with your system**. You can check the latest version of pytorch [here](https://pytorch.org/get-started/locally/). You can check older version of pytorch [here](https://pytorch.org/get-started/previous-versions/) or [here](https://download.pytorch.org/whl/torch_stable.html).
+- The **--extra-index-url here is for the version of CUDA**. If your device is not compatible or you need to use other version of CUDA you can check older version of pytorch [here](https://pytorch.org/get-started/previous-versions/) or [here](https://download.pytorch.org/whl/torch_stable.html).
 
 ## Git cloning
 
