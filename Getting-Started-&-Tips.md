@@ -66,6 +66,7 @@ _This can be used to translate result that you get from transcribing a file._
 
 # 📌 Usage Tips
 
+- you can disable the tray app of the app by adding `--no-tray` to the parameter to when launching the app. Example: `.\SpeechTranslate.exe --no-tray`
 - you can use the application fully offline if you only use `whisper` or if you have set up `libre translate` locally in your machine and set it in translate setting
 - you can remove the limit of the recorded sentence by enabling the `set no limit to sentences` in the `setting -> device -record`
 - use `tiny`, `base`, or `small` model for record session to avoid crashing on low spec hardware
