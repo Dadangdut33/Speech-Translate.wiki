@@ -16,6 +16,9 @@
   <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/1.png?raw=true" width="700" alt="Speech Translate Preview">
 </p>
 
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/b6897591-6270-429c-9e93-4856892471c4)
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/865f9fd6-49f1-40b0-81f8-768db97a208f)
+
 <details open>
   <summary>Usage Preview</summary>
   <p align="center">
