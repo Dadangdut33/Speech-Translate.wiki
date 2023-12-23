@@ -17,23 +17,23 @@
 </p>
 
 <details open>
-  <summary>Preview - Usage</summary>
+  <summary>Usage Preview</summary>
   <p align="center">
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/13.png?raw=true" width="700" alt="Transcribe mode on subtitle window (English)"><br />
+    Transcribe mode on subtitle window of the app (Open `show` menu in the menubar) (English)    
+    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/14.png?raw=true" width="700" alt="Translate mode on subtitle window (English to Indonesia)"><br />
+    Translate mode on subtitle window of the app (Open `show` menu in the menubar) (English to Indonesia)
     <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/7.png?raw=true " width="700" alt="Record">
     <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/8.png?raw=true" width="700" alt="File import">
     <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/9.png?raw=true" width="700" alt="File import in progress">
     <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/10.png?raw=true" width="700" alt="Align result">
     <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/11.png?raw=true" width="700" alt="Refine result">
     <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/12.png?raw=true" width="700" alt="Translate Result">
-    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/13.png?raw=true" width="700" alt="Transcribe mode on subtitle window (English)"><br />
-    Transcribe mode on detached window (English)    
-    <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/14.png?raw=true" width="700" alt="Translate mode on subtitle window (English to Indonesia)"><br />
-    Translate mode on detached window (English to Indonesia)
   </p>
 </details>
 
 <details open>
-  <summary>Preview - Setting</summary>
+  <summary>Setting Preview</summary>
   <p align="center">
     <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/2.png?raw=true" width="700" alt="Setting - General">
     <img src="https://github.com/Dadangdut33/Speech-Translate/blob/master/preview/3.png?raw=true" width="700" alt="Setting - Record">
