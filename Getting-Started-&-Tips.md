@@ -12,7 +12,7 @@ A question mark ❓ will shows up when hovering over the widgets in the app to i
 
 ## 👀 Overview of the Main Window
 
-![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/7837f085-308d-4609-8553-82b4bc07079d)
+![image](https://github.com/Dadangdut33/Speech-Translate/assets/57717531/b6897591-6270-429c-9e93-4856892471c4)
 
 ## 👀 Overview of the setting window
 
