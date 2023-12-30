@@ -815,21 +815,15 @@ Set the proxies list for HTTP. Each proxies is separated by new line tab or spac
 
 ## Libre Translate Setting
 
+### Host
+
+Set the host for libre translate. Example:
+- If you are hosting it locally you can set it to `http://127.0.0.1:5000`. 
+- If you are using the official instance you can set it to `https://libretranslate.com` 
+
 ### API Key
 
 Set the API key for libre translate.
-
-### Host
-
-Set the host for libre translate. If you are hosting it locally you can set it to `localhost`. If you are using the official instance for example `https://libretranslate.com` you need to input only the host name so it will be `libretranslate.com`.
-
-### Port
-
-Set the port for libre translate.
-
-### Use HTTPS
-
-Wether to use HTTPS or not.
 
 ### Supress empty API key warning
 
