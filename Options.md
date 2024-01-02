@@ -203,7 +203,9 @@ Wether to show debug log for record session. Setting this on might slow down the
 
 ### Debug recorded audio
 
-Wether to save recorded audio in the record session into the `debug` folder.  The audio here will be saved as `.wav` in the debug folder, and if unchecked will be deleted automatically every run. Setting this on might slow down the app (Default `unchecked`)
+Wether to save recorded audio in the record session into the `debug` folder. The debug folder is located in the `speechtranslate/debug`.
+
+The audio here will be saved as `.wav` in the debug folder, and if unchecked will be deleted automatically every run. Setting this on might slow down the app (Default `unchecked`)
 
 ### Debug translate 
 
